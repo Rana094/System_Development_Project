@@ -1,0 +1,24 @@
+# Use these distinct usernames when provisioning password credentials.
+user dl-power-controller
+topic write cluster/power/+/cmd
+topic read cluster/power/+/ack
+topic read cluster/power/+/heartbeat
+topic read cluster/power/+/availability
+
+user esp32-pi01
+topic read cluster/power/pi01/cmd
+topic write cluster/power/pi01/ack
+topic write cluster/power/pi01/heartbeat
+topic write cluster/power/pi01/availability
+
+user esp32-pi02
+topic read cluster/power/pi02/cmd
+topic write cluster/power/pi02/ack
+topic write cluster/power/pi02/heartbeat
+topic write cluster/power/pi02/availability
+
+user esp32-pi03
+topic read cluster/power/pi03/cmd
+topic write cluster/power/pi03/ack
+topic write cluster/power/pi03/heartbeat
+topic write cluster/power/pi03/availability

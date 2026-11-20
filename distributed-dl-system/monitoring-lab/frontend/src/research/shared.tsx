@@ -1,0 +1,11 @@
+import {useEffect,useState} from 'react';
+import {requestJson} from '../api';
+export function useResearch<T>(path:string|null){
+ const [data,setData]=useState<T|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[attempt,retry]=useState(0);
+ useEffect(()=>{setData(null);setError('');if(!path){setLoading(false);return;}const controller=new AbortController();let active=true;setLoading(true);const timer=window.setTimeout(()=>controller.abort(),8000);
+ requestJson<T>(path,controller.signal).then(result=>{if(active)setData(result);}).catch(error=>{if(active)setError(controller.signal.aborted?'Request timed out.':error.message);}).finally(()=>{window.clearTimeout(timer);if(active)setLoading(false);});
+ return()=>{active=false;controller.abort();window.clearTimeout(timer);};},[path,attempt]);
+ return {data,error,loading,refresh:()=>retry(value=>value+1)};
+}
+export function Downloads({path,label='Export'}:{path:string;label?:string}){return <div className="research-downloads" aria-label={label}>{['csv','json'].map(kind=><a className="button secondary" key={kind} download href={'/api/monitoring/v1'+path+(path.includes('?')?'&':'?')+'format='+kind}>{label} {kind.toUpperCase()}</a>)}</div>;}
+export function Filters({origin,cohort,baseline,set,cohorts}:{origin:string;cohort:string;baseline:string;set:(key:string,value:string)=>void;cohorts:{id:string;metadata:Record<string,string|number>;runs:number}[]}){return <div className="research-filters"><label>Record provenance<select value={origin} onChange={e=>set('origin',e.target.value)}><option value="simulated">SIMULATED fixtures</option><option value="user_reported">User-reported · unverified</option></select></label><label>Comparison cohort<select value={cohort} onChange={e=>set('cohort',e.target.value)}><option value="">All in selected origin</option>{cohorts.map(item=><option value={item.id} key={item.id}>{item.metadata.dataset_id} · {item.metadata.comparison_protocol} · {item.metadata.worker_count} workers · {item.runs} runs</option>)}</select></label><label>Baseline<select value={baseline} onChange={e=>set('baseline',e.target.value)}>{['NFS Only','Manual Transfer','Hybrid Cache','Cache-Aware Scheduling'].map(item=><option key={item}>{item}</option>)}</select></label></div>;}

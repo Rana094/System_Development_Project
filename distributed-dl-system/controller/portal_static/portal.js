@@ -51,12 +51,13 @@ async function api(path, options={}) {
 }
 function clearAdminStorage(){isAdmin=false;authRevision++;$('admin-storage').hidden=true;$('admin-storage').innerHTML='';}
 function clearJobView(){selected=null;latest=null;detailData=null;logSelection='';rankSelection='0';$('jobs').innerHTML='';$('detail').innerHTML=emptyDetail;}
-function showLogin() { clearAdminStorage();clearJobView();owner=null; $('workspace').hidden=true; $('account').hidden=true; $('login-screen').hidden=false; }
+function showLogin() { clearAdminStorage();clearJobView();owner=null; if(typeof resetPowerUI==='function')resetPowerUI(); $('workspace').hidden=true; $('account').hidden=true; $('login-screen').hidden=false; }
 async function enter(data) {
   clearAdminStorage();clearJobView();isAdmin=data.is_admin===true;
   csrf=data.csrf; owner=data.owner;
   if(!owner) return showLogin();
   $('owner').textContent=owner; $('workspace').hidden=false; $('account').hidden=false; $('login-screen').hidden=true;
+  if(typeof updateNavigation==='function')updateNavigation();
   examples=await api('/examples'); fillSpec(examples.regression); await refresh();
 }
 $('login-form').addEventListener('submit',async e=>{

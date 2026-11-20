@@ -620,8 +620,14 @@ def create_app(directory=None, background=False, *, hybrid_service=None):
         response.call_on_close(output.close)
         return response
 
+    from power_recovery import PowerRecoveryManager
+    from power_api import register_power_api
+    power = PowerRecoveryManager(store.DB_FILE, lambda: load_nodes())
+    app.extensions['power_recovery'] = power
+    register_power_api(app, power, directory)
     if background:
         preparation.start()
+        power.start()
     return app
 
 

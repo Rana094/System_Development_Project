@@ -1,0 +1,38 @@
+.nfs-controls{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;margin-bottom:12px}
+.nfs-controls label,.nfs-mount-picker{display:flex;flex-direction:column;gap:6px;font-size:9px;color:var(--muted);min-width:0}
+.nfs-controls select,.nfs-mount-picker select{font:inherit;font-size:11px;background:white;border:1px solid var(--line);border-radius:6px;padding:9px 8px;color:#456242;min-width:0;width:100%;max-width:100%}
+.nfs-controls .button{min-height:36px;white-space:nowrap;font-size:11px}
+.nfs-health-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
+.nfs-health-grid .inspector-panel>strong{font-size:19px;font-weight:550;color:#819176}
+.nfs-health-grid .inspector-panel>p{font-size:9px;margin:10px 0 0}
+.nfs-topology{padding:23px;margin:22px 0}
+.nfs-topology>.section-heading{margin:0 0 8px}
+.topology-server{max-width:470px;margin:25px auto 30px;border:1px solid #bbd2b8;border-radius:10px;background:#f0f6ed;display:flex;align-items:center;flex-direction:column;text-align:center;gap:8px;padding:21px 19px;position:relative;overflow-wrap:anywhere}
+.topology-server:after{content:"";position:absolute;top:100%;height:30px;width:1px;background:#bfd1b6}
+.topology-server>strong{font-size:17px;font-weight:600;color:#315e43}
+.topology-server>span:not(.topology-role){font-size:10px;color:#617c53}
+.topology-server>small{font-size:9px;color:#91a083}
+.topology-role{font-size:8px;letter-spacing:1px;color:#8ba17a}
+.topology-clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid #bfd1b6;padding-top:20px}
+.topology-client{border:1px solid var(--line);border-radius:9px;padding:12px;position:relative;min-width:0;background:#fcfdfb}
+.topology-client:before{content:"";position:absolute;left:50%;bottom:100%;height:21px;width:1px;background:#bfd1b6}
+.topology-client-button{background:none;border:0;display:flex;flex-direction:column;gap:5px;align-items:center;width:100%;padding:7px 0 13px;color:var(--green)}
+.topology-client-button strong{font-size:16px;font-weight:600}
+.topology-mount{border:1px solid #e6eddf;background:white;border-radius:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;width:100%;padding:10px;margin:6px 0;color:#718469;font-size:9px;text-align:left}
+.topology-mount:hover{background:#edf4e7;border-color:#bacfb0}
+.nfs-mount-section{margin-bottom:24px;max-width:100%}
+.nfs-mount-section .section-heading{margin:0 0 16px}
+.nfs-mount-picker{max-width:365px;width:55%}
+.nfs-mount-section table{min-width:830px}
+.table-link{padding:0;background:none;border:0;color:var(--green);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.metric-grid.nfs-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nfs-charts .chart-heading{flex-direction:column;align-items:flex-start;gap:10px}
+.nfs-semantics{margin-top:22px;padding:20px;color:#78906c;font-size:11px}
+.nfs-semantics summary{cursor:pointer;color:#476c43;font-weight:550}
+.nfs-semantics p{line-height:1.9;margin:15px 0 0;font-size:10px}
+.nfs-quality{padding:12px 16px;border:1px solid #e5d2aa;border-radius:7px;background:#fff8e8;color:#947440;font-size:10px;margin-bottom:20px;line-height:1.8}
+.state-healthy,.state-mounted{background:#e8f3e4;color:#397b48}
+.state-unavailable{background:#faece5;color:#a65f48}
+.state-degraded,.state-unknown{background:#fff2d7;color:#987126}
+@media(max-width:1100px){.nfs-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.nfs-controls>.button{width:fit-content}.nfs-health-grid{grid-template-columns:1fr}.metric-grid.nfs-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nfs-controls{gap:12px 10px}.nfs-controls label:first-child{grid-column:1/-1}.topology-clients{grid-template-columns:1fr}.topology-server{margin-top:18px;font-size:10px}.topology-client:before{display:none}.nfs-topology{padding:19px 15px}.nfs-mount-picker{max-width:100%;width:100%}.nfs-mount-section .section-heading{align-items:stretch}.nfs-mount-section{padding:17px 12px}.metric-grid.nfs-metrics{gap:10px}.nfs-health-grid{gap:12px}.nfs-charts .chart-legend{font-size:9px}}

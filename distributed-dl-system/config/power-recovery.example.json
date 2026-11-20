@@ -1,0 +1,15 @@
+{
+  "mode": "mock",
+  "pulse_ms": 350,
+  "command_ttl": 10,
+  "ack_timeout": 15,
+  "recovery_timeout": 120,
+  "cooldown": 60,
+  "heartbeat_ttl": 30,
+  "mock_delay": 1,
+  "devices": {
+    "pi01": {"device_id": "esp32-pi01", "enabled": true, "scenario": "pulse"},
+    "pi02": {"device_id": "esp32-pi02", "enabled": true, "scenario": "pulse"},
+    "pi03": {"device_id": "esp32-pi03", "enabled": true, "scenario": "pulse"}
+  }
+}

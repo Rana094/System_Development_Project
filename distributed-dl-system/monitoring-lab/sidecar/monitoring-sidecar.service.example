@@ -1,0 +1,18 @@
+# OPTIONAL template; operator manually edits paths/node/bind before enabling a NEW user service.
+# Do not attach this to, restart, or modify the existing worker agent unit.
+[Unit]
+Description=Independent read-only Monitoring Lab sidecar
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /ABSOLUTE/PATH/monitoring-sidecar/serve.py --node-id pi01 --bind 127.0.0.1 --port 8092 --token-file /ABSOLUTE/PATH/sidecar.token
+Environment=PYTHONDONTWRITEBYTECODE=1
+NoNewPrivileges=true
+# Filesystem sandbox directives can create a different mount namespace.
+# Add them only after checking NFS mount visibility; sampler has a fixed read allowlist.
+# Keep the HOST mount namespace visible; do not add PrivateMounts or filesystem sandbox
+# settings that create a different mount namespace without verifying its visible NFS mounts.
+UMask=0077
+
+[Install]
+WantedBy=default.target

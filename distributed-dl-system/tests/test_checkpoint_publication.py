@@ -5,6 +5,7 @@ valid RUNNING staging rows to exercise the publication boundary independently;
 they are not a deployed/launchable checkpoint-mode hybrid job or a DDP trainer.
 """
 from contextlib import closing
+import errno
 import hashlib
 import importlib.util
 import io
@@ -14,6 +15,7 @@ from pathlib import Path
 import sqlite3
 import sys
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch,Mock
 import zipfile
@@ -271,6 +273,52 @@ class PublicationTests(unittest.TestCase):
         with self.assertRaises(PermissionError):self.publisher.head('alice',self.job_id)
         target.chmod(0o400)
         with self.assertRaises(ValueError):self.publisher.head('alice',self.job_id)
+
+    def test_existing_store_survives_device_renumbering(self):
+        committed = self.publish()
+        os.removexattr(self.root, publication._STORE_IDENTITY)
+        check_identity = self.publisher._check_filesystem_identity
+
+        def renumber(root, commits, row, device):
+            check_identity(root, commits, row, device + 1)
+
+        with patch.object(self.publisher, '_check_filesystem_identity', side_effect=renumber):
+            with patch.object(publication, '_verify', wraps=publication._verify) as verify:
+                with self.publisher._store():
+                    pass
+                verify.assert_called_once()
+            with patch.object(publication, '_verify') as verify:
+                with self.publisher._store():
+                    pass
+                verify.assert_not_called()
+            self.assertEqual(self.publisher.head('alice', self.job_id), committed)
+
+    def test_device_renumbering_does_not_bind_corrupt_legacy_store(self):
+        committed = self.publish()
+        os.removexattr(self.root, publication._STORE_IDENTITY)
+        target = self.root / 'commits' / (committed.publication_id + '.dlckpt')
+        target.chmod(0o600)
+        target.write_bytes(b'corrupt')
+        target.chmod(0o400)
+        check_identity = self.publisher._check_filesystem_identity
+
+        def renumber(root, commits, row, device):
+            check_identity(root, commits, row, device + 1)
+
+        with patch.object(self.publisher, '_check_filesystem_identity', side_effect=renumber):
+            with self.assertRaises(ValueError):
+                with self.publisher._store():
+                    pass
+        with self.assertRaises(OSError) as error:
+            os.getxattr(self.root, publication._STORE_IDENTITY)
+        self.assertEqual(error.exception.errno, errno.ENODATA)
+
+    def test_pinned_store_rejects_different_filesystem(self):
+        other = SimpleNamespace(f_fsid=os.statvfs(self.root).f_fsid ^ 1)
+        with patch.object(publication.os, 'fstatvfs', return_value=other):
+            with self.assertRaisesRegex(ValueError, 'filesystem identity changed'):
+                with self.publisher._store():
+                    pass
 
     def test_migration_idempotent_preserves_existing_rows_versions_and_rejects_partial(self):
         before={name:[tuple(row) for row in self.db.execute('SELECT * FROM '+name)]

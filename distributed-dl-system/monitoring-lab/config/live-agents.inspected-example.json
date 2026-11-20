@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "interval_seconds": 10,
+  "timeout_seconds": 2,
+  "stale_after_seconds": 30,
+  "admin_token_env": "MONITORING_LIVE_ADMIN_TOKEN",
+  "servers": {},
+  "nodes": [
+    {
+      "id": "pi01",
+      "agent_url": "http://100.101.90.46:5000",
+      "read_resources": true,
+      "sidecar_url": null,
+      "interface": "eth0"
+    },
+    {
+      "id": "pi02",
+      "agent_url": "http://100.91.135.18:5000",
+      "read_resources": true,
+      "sidecar_url": null,
+      "interface": "eth0"
+    },
+    {
+      "id": "pi03",
+      "agent_url": "http://100.64.202.71:5000",
+      "read_resources": true,
+      "sidecar_url": null,
+      "interface": "eth0"
+    }
+  ]
+}

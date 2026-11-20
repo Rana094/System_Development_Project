@@ -9,6 +9,7 @@ collects results, and resumes supported jobs from validated checkpoints after a 
 | I want to… | Read this |
 |---|---|
 | Start the website and submit training | [Website guide](docs/student-interface.md) |
+| Use or configure manual power recovery | [Remote Recovery](docs/remote-recovery.md) (mock by default) |
 | Present or verify the v8 pilot | [10-minute supervisor demo](docs/storage/14-supervisor-demo.md) · [Deployment evidence](docs/storage/64-v8-pilot-deployment.md) |
 | Understand the folders and files | [Project map](docs/project-map.md) |
 | Understand how the system works | [Architecture](docs/architecture.md) |

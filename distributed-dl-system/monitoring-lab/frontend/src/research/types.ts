@@ -1,0 +1,10 @@
+export const metrics = {preparation_seconds:['Preparation','seconds'],transfer_bytes:['Transfer','bytes'],training_samples_per_second:['Training throughput','samples/second'],execution_seconds:['Total execution','seconds']} as const;
+export const strategies=['NFS Only','Manual Transfer','Hybrid Cache','Cache-Aware Scheduling'];
+export type MetricName=keyof typeof metrics;
+export type Run={id:string;owner:string;created_at:string;run_key:string;name:string;dataset_id:string;dataset_version:string;dataset_bytes:number;worker_count:number;cache_condition:string;network_conditions:string;scheduling_strategy:string;workload:string;comparison_protocol:string;recorded_at:string;origin:string}&Record<MetricName,number|null>;
+export type Summary={unit:string;direction:string;n:number;total_runs:number;mean:number|null;sample_sd:number|null;improvement_percent:number|null;improvement_unavailable_reason:string|null};
+export type Group={strategy:string;runs:number;cache_conditions:string[];metrics:Record<MetricName,Summary>;points:(Pick<Run,'run_key'|'recorded_at'>&Record<MetricName,number|null>)[]};
+export type Comparison={valid:boolean;reasons:string[];baseline:string;groups:Group[];note:string};
+export type Experiments={items:Run[];cohorts:{id:string;metadata:Record<string,string|number>;runs:number}[];comparison:Comparison;strategies:string[];record_fields:string[]};
+export type Report={report_kind:string;title:string;watermark:string;snapshot_at:string;note:string;rows:{entity:string;metric:string;value:number|string|null;unit:string;source_id:string;origin:string;status:string;sample_at:string;note:string}[]};
+export const format=(value:number|null|undefined,unit:string)=>value==null?'Unavailable':new Intl.NumberFormat('en',{maximumFractionDigits:2}).format(unit==='bytes'?value/1e6:value)+(unit==='bytes'?' MB':unit==='seconds'?' s':unit==='percent'?'%':unit==='samples/second'?' samples/s':'');

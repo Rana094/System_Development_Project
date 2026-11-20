@@ -1,0 +1,14 @@
+{
+  "schema_version":1,
+  "interval_seconds":10,
+  "timeout_seconds":2,
+  "stale_after_seconds":30,
+  "admin_token_env":"MONITORING_LIVE_ADMIN_TOKEN",
+  "student_token_env":"MONITORING_LIVE_STUDENT_TOKEN",
+  "servers":{},
+  "nodes":[
+    {"id":"pi01","agent_url":"http://192.0.2.11:5000","read_resources":true,"sidecar_url":null,"interface":"eth0"},
+    {"id":"pi02","agent_url":"http://192.0.2.12:5000","read_resources":true,"sidecar_url":null,"interface":"eth0"},
+    {"id":"pi03","agent_url":"http://192.0.2.13:5000","read_resources":true,"sidecar_url":null,"interface":"eth0"}
+  ]
+}

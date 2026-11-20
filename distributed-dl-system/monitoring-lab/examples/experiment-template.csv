@@ -1,0 +1,2 @@
+run_key,name,dataset_id,dataset_version,cache_condition,network_conditions,scheduling_strategy,workload,comparison_protocol,recorded_at,origin,dataset_bytes,worker_count,preparation_seconds,transfer_bytes,training_samples_per_second,execution_seconds
+replace-with-unique-run-key,Template: replace with your run,replace-dataset-id,replace-immutable-version,replace-cache-condition,replace-measured-network-conditions,NFS Only,replace-controlled-training-workload,replace-protocol-id,2026-11-20T10:00:00Z,user_reported,502000000,3,,,,

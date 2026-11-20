@@ -27,6 +27,10 @@ worker-storage/
 *.before_*
 *.backup-*
 
+# Local remote-recovery credentials (tracked examples contain no secrets).
+config/power-recovery.env
+config/power-recovery.local.json
+
 # These small, synthetic datasets are source inputs, even if CSV is ignored globally.
 !examples/dataset.csv
 !examples/binary-classification.csv

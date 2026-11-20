@@ -1,0 +1,442 @@
+{
+  "overview": {
+    "origin": "actual",
+    "snapshot_at": 1795200010,
+    "configured_workers": 1,
+    "reachable_workers": 1,
+    "primary_fresh_workers": 1,
+    "cpu": {
+      "value": 50.0,
+      "unit": "percent",
+      "covered_nodes": 1,
+      "configured_nodes": 1,
+      "basis": "Unweighted mean of fresh node percentages; not capacity-weighted"
+    },
+    "ram": {
+      "value": 62.5,
+      "unit": "percent",
+      "covered_nodes": 1,
+      "configured_nodes": 1,
+      "basis": "Unweighted mean of fresh node percentages; not capacity-weighted"
+    },
+    "polling_enabled": true,
+    "poller_running": false,
+    "interval_seconds": 10,
+    "history_retention": "Latest120 points per source/entity/metric, in memory; resets on restart",
+    "live_verification": "operator_verification_required"
+  },
+  "nodes": {
+    "items": [
+      {
+        "id": "pi01",
+        "configured": true,
+        "origin": "actual",
+        "reachable": true,
+        "electrical_power_state": "unknown",
+        "primary_source": "sidecar",
+        "status": "fresh",
+        "sources": {
+          "sidecar": {
+            "status": "fresh",
+            "age_seconds": 0,
+            "last_attempt": 1795200010,
+            "last_success": 1795200010,
+            "error": null,
+            "consecutive_failures": 0,
+            "next_poll_in_seconds": 10.0
+          }
+        },
+        "metrics": {
+          "node.cpu.utilization": {
+            "name": "node.cpu.utilization",
+            "value": 50.0,
+            "unit": "percent",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.cpu.logical_cores": {
+            "name": "node.cpu.logical_cores",
+            "value": 2,
+            "unit": "cores",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.memory.total": {
+            "name": "node.memory.total",
+            "value": 8192000,
+            "unit": "bytes",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.memory.used": {
+            "name": "node.memory.used",
+            "value": 5120000,
+            "unit": "bytes",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.memory.available": {
+            "name": "node.memory.available",
+            "value": 3072000,
+            "unit": "bytes",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.memory.utilization": {
+            "name": "node.memory.utilization",
+            "value": 62.5,
+            "unit": "percent",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.swap.total": {
+            "name": "node.swap.total",
+            "value": 2048000,
+            "unit": "bytes",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.swap.used": {
+            "name": "node.swap.used",
+            "value": 512000,
+            "unit": "bytes",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.swap.utilization": {
+            "name": "node.swap.utilization",
+            "value": 25.0,
+            "unit": "percent",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.disk.root.total": {
+            "name": "node.disk.root.total",
+            "value": 409600,
+            "unit": "bytes",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.disk.root.free": {
+            "name": "node.disk.root.free",
+            "value": 163840,
+            "unit": "bytes",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.disk.root.utilization": {
+            "name": "node.disk.root.utilization",
+            "value": 60.0,
+            "unit": "percent",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.temperature": {
+            "name": "node.temperature",
+            "value": 45.0,
+            "unit": "Celsius",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.uptime": {
+            "name": "node.uptime",
+            "value": 100.5,
+            "unit": "seconds",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [],
+            "calculation": "observed"
+          },
+          "node.network.rx_rate": {
+            "name": "node.network.rx_rate",
+            "value": 800.0,
+            "unit": "bits/second",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [
+              "nic_wide_not_nfs"
+            ],
+            "calculation": "derived"
+          },
+          "node.network.tx_rate": {
+            "name": "node.network.tx_rate",
+            "value": 1600.0,
+            "unit": "bits/second",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "sample_at": 1795200010,
+            "status": "fresh",
+            "quality_flags": [
+              "nic_wide_not_nfs"
+            ],
+            "calculation": "derived"
+          }
+        },
+        "per_core": [
+          {
+            "core": "cpu0",
+            "usage_percent": 50.0
+          },
+          {
+            "core": "cpu1",
+            "usage_percent": 50.0
+          }
+        ],
+        "network": [
+          {
+            "interface": "eth0",
+            "rx_bits_per_second": 800.0,
+            "tx_bits_per_second": 1600.0
+          }
+        ],
+        "nfs": [
+          {
+            "schema_version": 1,
+            "mount": {
+              "mount_id": "pi01:mnt:[fixture-1]:40",
+              "worker_id": "pi01",
+              "server_id": "192.0.2.200",
+              "export": "/data",
+              "mount_point": "/srv/mlnfs/inputs",
+              "namespace_id": "mnt:[fixture-1]",
+              "access": "ro",
+              "filesystem": "nfs4"
+            },
+            "observed_at": 1795200010,
+            "counter_epoch": "ae9e99eef2ecb483bda4fb64ef0e9dc02e6e0cf1b7e340118947c80f81a2eac5",
+            "state": "mounted",
+            "role": "client",
+            "origin": "actual",
+            "source_id": "sidecar:pi01",
+            "counters": {
+              "read_payload_bytes_total": "11000",
+              "write_payload_bytes_total": "2500",
+              "rpc_operations_total": "24",
+              "rpc_transmissions_total": "28",
+              "rpc_rtt_microseconds_total": "48000",
+              "rpc_rtt_observations_total": "24"
+            },
+            "metrics": {
+              "nfs.read.payload_rate": {
+                "name": "nfs.read.payload_rate",
+                "value": null,
+                "unit": "bytes/second",
+                "origin": "actual",
+                "source_id": "sidecar:pi01",
+                "sample_at": 1795200010,
+                "status": "unavailable",
+                "calculation": "derived",
+                "window_seconds": 10.0,
+                "quality_flags": [
+                  "counter_reset"
+                ]
+              },
+              "nfs.write.payload_rate": {
+                "name": "nfs.write.payload_rate",
+                "value": null,
+                "unit": "bytes/second",
+                "origin": "actual",
+                "source_id": "sidecar:pi01",
+                "sample_at": 1795200010,
+                "status": "unavailable",
+                "calculation": "derived",
+                "window_seconds": 10.0,
+                "quality_flags": [
+                  "counter_reset"
+                ]
+              },
+              "nfs.rpc.operations_rate": {
+                "name": "nfs.rpc.operations_rate",
+                "value": null,
+                "unit": "operations/second",
+                "origin": "actual",
+                "source_id": "sidecar:pi01",
+                "sample_at": 1795200010,
+                "status": "unavailable",
+                "calculation": "derived",
+                "window_seconds": 10.0,
+                "quality_flags": [
+                  "counter_reset"
+                ]
+              },
+              "nfs.rpc.rtt": {
+                "name": "nfs.rpc.rtt",
+                "value": null,
+                "unit": "seconds",
+                "origin": "actual",
+                "source_id": "sidecar:pi01",
+                "sample_at": 1795200010,
+                "status": "unavailable",
+                "calculation": "derived",
+                "window_seconds": 10.0,
+                "quality_flags": [
+                  "counter_reset"
+                ]
+              },
+              "nfs.rpc.retransmissions_rate": {
+                "name": "nfs.rpc.retransmissions_rate",
+                "value": null,
+                "unit": "retransmissions/second",
+                "origin": "actual",
+                "source_id": "sidecar:pi01",
+                "sample_at": 1795200010,
+                "status": "unavailable",
+                "calculation": "derived",
+                "window_seconds": 10.0,
+                "quality_flags": [
+                  "counter_reset"
+                ]
+              },
+              "nfs.rpc.retransmission_ratio": {
+                "name": "nfs.rpc.retransmission_ratio",
+                "value": null,
+                "unit": "percent",
+                "origin": "actual",
+                "source_id": "sidecar:pi01",
+                "sample_at": 1795200010,
+                "status": "unavailable",
+                "calculation": "derived",
+                "window_seconds": 10.0,
+                "quality_flags": [
+                  "counter_reset"
+                ]
+              }
+            },
+            "catalog_status": "available",
+            "io_health": "not_probed",
+            "server_label": "192.0.2.200",
+            "last_observed_at": 1795200010,
+            "note": "Client mount scope; possible shared-superblock counters are never totaled. NIC traffic is separate."
+          }
+        ],
+        "nfs_catalog_status": "available",
+        "collector_heartbeat": "ok",
+        "note": "Configured sidecar is primary when present; no silent fallback to agent/demo metrics. Per-core/NIC rows share primary source freshness."
+      },
+      {
+        "id": "pi02",
+        "configured": false,
+        "origin": "actual",
+        "reachable": false,
+        "electrical_power_state": "unknown",
+        "primary_source": "agent_resources",
+        "status": "not_configured",
+        "sources": {},
+        "metrics": {},
+        "per_core": [],
+        "network": [],
+        "nfs": [],
+        "nfs_catalog_status": "unavailable",
+        "collector_heartbeat": null,
+        "note": "Configured sidecar is primary when present; no silent fallback to agent/demo metrics. Per-core/NIC rows share primary source freshness."
+      },
+      {
+        "id": "pi03",
+        "configured": false,
+        "origin": "actual",
+        "reachable": false,
+        "electrical_power_state": "unknown",
+        "primary_source": "agent_resources",
+        "status": "not_configured",
+        "sources": {},
+        "metrics": {},
+        "per_core": [],
+        "network": [],
+        "nfs": [],
+        "nfs_catalog_status": "unavailable",
+        "collector_heartbeat": null,
+        "note": "Configured sidecar is primary when present; no silent fallback to agent/demo metrics. Per-core/NIC rows share primary source freshness."
+      }
+    ]
+  },
+  "history": {
+    "origin": "actual",
+    "node_id": "pi01",
+    "mount_id": null,
+    "name": "node.cpu.utilization",
+    "items": [
+      {
+        "name": "node.cpu.utilization",
+        "value": null,
+        "unit": "percent",
+        "origin": "actual",
+        "source_id": "sidecar:pi01",
+        "sample_at": 1795200000,
+        "status": "unavailable",
+        "quality_flags": [
+          "not_exported_or_unavailable"
+        ],
+        "calculation": "observed"
+      },
+      {
+        "name": "node.cpu.utilization",
+        "value": 50.0,
+        "unit": "percent",
+        "origin": "actual",
+        "source_id": "sidecar:pi01",
+        "sample_at": 1795200010,
+        "status": "fresh",
+        "quality_flags": [],
+        "calculation": "observed"
+      }
+    ],
+    "retention": "bounded_process_memory",
+    "note": "Captured source values with explicit failure gaps; no interpolation, demo fallback or restart backfill."
+  }
+}

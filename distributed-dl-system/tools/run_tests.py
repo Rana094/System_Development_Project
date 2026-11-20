@@ -28,7 +28,7 @@ def main():
     if args.isolated:
         with tempfile.TemporaryDirectory(prefix="distributed-ml-tests-") as temporary:
             sandbox = Path(temporary)
-            for name in ("controller", "hybrid_storage", "tests", "config", "agent", "training", "examples", "tools", "docs"):
+            for name in ("controller", "hybrid_storage", "tests", "config", "agent", "training", "examples", "tools", "docs", "firmware"):
                 source = ROOT / name
                 if source.exists():
                     shutil.copytree(source, sandbox / name, ignore=shutil.ignore_patterns(

@@ -1,0 +1,23 @@
+{
+  "records": [
+    {
+      "run_key": "replace-with-unique-run-key",
+      "name": "Template: replace with your run",
+      "dataset_id": "replace-dataset-id",
+      "dataset_version": "replace-immutable-version",
+      "dataset_bytes": 502000000,
+      "worker_count": 3,
+      "cache_condition": "replace-cache-condition",
+      "network_conditions": "replace-measured-network-conditions",
+      "scheduling_strategy": "NFS Only",
+      "workload": "replace-controlled-training-workload",
+      "comparison_protocol": "replace-protocol-id",
+      "recorded_at": "2026-11-20T10:00:00Z",
+      "origin": "user_reported",
+      "preparation_seconds": null,
+      "transfer_bytes": null,
+      "training_samples_per_second": null,
+      "execution_seconds": null
+    }
+  ]
+}

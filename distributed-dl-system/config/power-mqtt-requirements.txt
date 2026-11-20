@@ -1,0 +1,2 @@
+# Optional; mock mode has no MQTT dependency. Uses Paho callback API v2 / MQTT v5.
+paho-mqtt>=2.1,<3

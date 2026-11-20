@@ -5,6 +5,8 @@ legacy latest replacement, automatic migration, retention or incomplete salvage.
 """
 from contextlib import contextmanager
 from dataclasses import dataclass
+import errno
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -21,6 +23,9 @@ from .inventory_protocol import hex_id,worker_id as valid_worker
 from .registry import StorageRegistry
 from .staging_lifecycle import require_running,_fence,_placements,_boot,_clock
 from .worker_cache import _child,_protected
+
+
+_STORE_IDENTITY = 'user.dl_hybrid_checkpoint_identity_v1'
 
 
 @dataclass(frozen=True)
@@ -76,22 +81,59 @@ class LocalCheckpointPublisher:
     @contextmanager
     def _store(self,*,initialize=False):
         with private_root(self.root) as root:
+            value = os.fstat(root)
+            identity = (str(self.root), value.st_dev, value.st_ino)
+            if not initialize:
+                row = self.db.execute('SELECT root,device,inode FROM hybrid_checkpoint_store WHERE singleton=1').fetchone()
+                if row is None or (row[0], row[2]) != (identity[0], identity[2]):
+                    raise base.RegistryError('Checkpoint store path or inode changed')
             with _child(root,'pending',create=initialize) as pending, _child(root,'commits',create=initialize) as commits:
-                value=os.fstat(root)
-                identity=(str(self.root),value.st_dev,value.st_ino)
                 if not initialize:
-                    row=self.db.execute('SELECT root,device,inode FROM hybrid_checkpoint_store WHERE singleton=1').fetchone()
-                    if row is None or tuple(row)!=identity:raise base.RegistryError('Checkpoint store identity changed')
+                    self._check_filesystem_identity(root, commits, row, value.st_dev)
                 yield root,pending,commits,identity
+
+    def _check_filesystem_identity(self, root, commits, row, device):
+        filesystem = os.fstatvfs(root).f_fsid
+        if not filesystem:
+            raise base.RegistryError('Persistent checkpoint filesystem identity unavailable')
+        # Bind the descriptor's persistent filesystem ID to the existing DB
+        # record. Linux can renumber st_dev across boots on the same filesystem.
+        expected = hashlib.sha256(encoded([*row, filesystem])).digest()
+        try:
+            actual = os.getxattr(root, _STORE_IDENTITY)
+        except OSError as error:
+            if error.errno != errno.ENODATA:
+                raise
+            if row[1] != device:
+                # Upgrade a pre-existing store only after checking every durable
+                # commit. Pending files have no authority and are never adopted.
+                for publication_id, digest, size in self.db.execute('''
+                        SELECT publication_id,sha256,size_bytes FROM hybrid_checkpoint_publications
+                        WHERE phase='COMMITTED' '''):
+                    with regular(commits, publication_id + '.dlckpt', private=True) as stream:
+                        if os.fstat(stream.fileno()).st_mode & 0o222:
+                            raise PermissionError('Committed snapshot is writable')
+                        _verify(stream, digest, size)
+            try:
+                os.setxattr(root, _STORE_IDENTITY, expected, os.XATTR_CREATE)
+            except OSError as error:
+                if error.errno != errno.EEXIST:
+                    raise
+            actual = os.getxattr(root, _STORE_IDENTITY)
+            os.fsync(root)
+        if actual != expected:
+            raise base.RegistryError('Checkpoint store persistent filesystem identity changed')
 
     def initialize(self):
         """Explicit setup in an already provisioned protected LOCAL root."""
         with base.transaction(self.db):
             if not schema.installed(self.db):raise base.RegistryError('Explicit checkpoint migration required')
-            with self._store(initialize=True) as (_,__,___,identity):
-                row=self.db.execute('SELECT root,device,inode FROM hybrid_checkpoint_store WHERE singleton=1').fetchone()
-                if row is None:self.db.execute('INSERT INTO hybrid_checkpoint_store VALUES(1,?,?,?)',identity)
-                elif tuple(row)!=identity:raise base.RegistryError('Refuse a different/empty checkpoint store')
+            row = self.db.execute('SELECT 1 FROM hybrid_checkpoint_store WHERE singleton=1').fetchone()
+            if row is None:
+                with self._store(initialize=True) as (_, _, _, identity):
+                    self.db.execute('INSERT INTO hybrid_checkpoint_store VALUES(1,?,?,?)', identity)
+        with self._store():
+            pass
 
     def _authorize(self,actor,job_id,worker):
         if not schema.installed(self.db):raise base.RegistryError('Explicit checkpoint migration required')

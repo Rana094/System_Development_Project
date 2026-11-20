@@ -11,6 +11,8 @@
 | [nfs-clients.json](nfs-clients.json) | Read-only input automount on pi02/pi03; pi01 deferred | Client planner and approved local setup; [live results/rollback](../docs/storage/10-phase2-completion.md) |
 | [job.schema.json](job.schema.json) | Published version-one submission schema | Students and external tooling; runtime validation is in `controller/job_spec.py` |
 | [runtime-requirements.txt](runtime-requirements.txt) | Flask, requests, psutil and waitress for services | Controller/worker installation |
+| [power-recovery.example.json](power-recovery.example.json), [power-recovery.env.example](power-recovery.env.example) | Mock-default power device mappings, timeouts, optional private MQTT environment | Portal; [Remote Recovery guide](../docs/remote-recovery.md) |
+| [power-mqtt-requirements.txt](power-mqtt-requirements.txt), [power-mosquitto.example.acl](power-mosquitto.example.acl) | Optional Paho dependency and per-device broker ACL example | Real MQTT deployments only |
 
 Submitted projects declare their own training dependencies in their project
 `requirements.txt`. Service dependencies do not install every training package.

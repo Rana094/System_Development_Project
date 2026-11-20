@@ -1,0 +1,849 @@
+{
+  "experiments": {
+    "cohorts": [
+      {
+        "id": "cdcf8f8b635e2a5ea62c",
+        "metadata": {
+          "comparison_protocol": "sim-controlled-v1",
+          "dataset_bytes": 502000000,
+          "dataset_id": "demo-images",
+          "dataset_version": "sha256-demo-v1",
+          "network_conditions": "SIMULATED 1Gbps, no injected loss",
+          "origin": "simulated",
+          "worker_count": 3,
+          "workload": "SIMULATED cnn,600 steps, batch32"
+        },
+        "runs": 12
+      }
+    ],
+    "comparison": {
+      "baseline": "NFS Only",
+      "groups": [
+        {
+          "cache_conditions": [
+            "disabled"
+          ],
+          "metrics": {
+            "execution_seconds": {
+              "direction": "lower",
+              "improvement_percent": 0.0,
+              "improvement_unavailable_reason": null,
+              "mean": 493,
+              "n": 3,
+              "sample_sd": 3.0,
+              "total_runs": 3,
+              "unit": "seconds"
+            },
+            "preparation_seconds": {
+              "direction": "lower",
+              "improvement_percent": 0.0,
+              "improvement_unavailable_reason": null,
+              "mean": 92,
+              "n": 3,
+              "sample_sd": 2.0,
+              "total_runs": 3,
+              "unit": "seconds"
+            },
+            "training_samples_per_second": {
+              "direction": "higher",
+              "improvement_percent": 0.0,
+              "improvement_unavailable_reason": null,
+              "mean": 49,
+              "n": 3,
+              "sample_sd": 1.0,
+              "total_runs": 3,
+              "unit": "samples/second"
+            },
+            "transfer_bytes": {
+              "direction": "lower",
+              "improvement_percent": 0.0,
+              "improvement_unavailable_reason": null,
+              "mean": 1506000000,
+              "n": 3,
+              "sample_sd": 0.0,
+              "total_runs": 3,
+              "unit": "bytes"
+            }
+          },
+          "points": [
+            {
+              "execution_seconds": 490,
+              "preparation_seconds": 90,
+              "recorded_at": "2026-11-18T10:00:00Z",
+              "run_key": "sim-1-1",
+              "training_samples_per_second": 48,
+              "transfer_bytes": 1506000000
+            },
+            {
+              "execution_seconds": 493,
+              "preparation_seconds": 92,
+              "recorded_at": "2026-11-18T10:01:00Z",
+              "run_key": "sim-1-2",
+              "training_samples_per_second": 49,
+              "transfer_bytes": 1506000000
+            },
+            {
+              "execution_seconds": 496,
+              "preparation_seconds": 94,
+              "recorded_at": "2026-11-18T10:02:00Z",
+              "run_key": "sim-1-3",
+              "training_samples_per_second": 50,
+              "transfer_bytes": 1506000000
+            }
+          ],
+          "runs": 3,
+          "strategy": "NFS Only"
+        },
+        {
+          "cache_conditions": [
+            "disabled"
+          ],
+          "metrics": {
+            "execution_seconds": {
+              "direction": "lower",
+              "improvement_percent": 8.316430020283976,
+              "improvement_unavailable_reason": null,
+              "mean": 452,
+              "n": 3,
+              "sample_sd": 3.0,
+              "total_runs": 3,
+              "unit": "seconds"
+            },
+            "preparation_seconds": {
+              "direction": "lower",
+              "improvement_percent": 27.173913043478258,
+              "improvement_unavailable_reason": null,
+              "mean": 67,
+              "n": 3,
+              "sample_sd": 2.0,
+              "total_runs": 3,
+              "unit": "seconds"
+            },
+            "training_samples_per_second": {
+              "direction": "higher",
+              "improvement_percent": 4.081632653061225,
+              "improvement_unavailable_reason": null,
+              "mean": 51,
+              "n": 3,
+              "sample_sd": 1.0,
+              "total_runs": 3,
+              "unit": "samples/second"
+            },
+            "transfer_bytes": {
+              "direction": "lower",
+              "improvement_percent": 0.0,
+              "improvement_unavailable_reason": null,
+              "mean": 1506000000,
+              "n": 3,
+              "sample_sd": 0.0,
+              "total_runs": 3,
+              "unit": "bytes"
+            }
+          },
+          "points": [
+            {
+              "execution_seconds": 449,
+              "preparation_seconds": 65,
+              "recorded_at": "2026-11-18T11:00:00Z",
+              "run_key": "sim-2-1",
+              "training_samples_per_second": 50,
+              "transfer_bytes": 1506000000
+            },
+            {
+              "execution_seconds": 452,
+              "preparation_seconds": 67,
+              "recorded_at": "2026-11-18T11:01:00Z",
+              "run_key": "sim-2-2",
+              "training_samples_per_second": 51,
+              "transfer_bytes": 1506000000
+            },
+            {
+              "execution_seconds": 455,
+              "preparation_seconds": 69,
+              "recorded_at": "2026-11-18T11:02:00Z",
+              "run_key": "sim-2-3",
+              "training_samples_per_second": 52,
+              "transfer_bytes": 1506000000
+            }
+          ],
+          "runs": 3,
+          "strategy": "Manual Transfer"
+        },
+        {
+          "cache_conditions": [
+            "warm verified cache"
+          ],
+          "metrics": {
+            "execution_seconds": {
+              "direction": "lower",
+              "improvement_percent": 32.86004056795132,
+              "improvement_unavailable_reason": null,
+              "mean": 331,
+              "n": 3,
+              "sample_sd": 3.0,
+              "total_runs": 3,
+              "unit": "seconds"
+            },
+            "preparation_seconds": {
+              "direction": "lower",
+              "improvement_percent": 78.26086956521739,
+              "improvement_unavailable_reason": null,
+              "mean": 20,
+              "n": 3,
+              "sample_sd": 2.0,
+              "total_runs": 3,
+              "unit": "seconds"
+            },
+            "training_samples_per_second": {
+              "direction": "higher",
+              "improvement_percent": 28.57142857142857,
+              "improvement_unavailable_reason": null,
+              "mean": 63,
+              "n": 3,
+              "sample_sd": 1.0,
+              "total_runs": 3,
+              "unit": "samples/second"
+            },
+            "transfer_bytes": {
+              "direction": "lower",
+              "improvement_percent": 99.734395750332,
+              "improvement_unavailable_reason": null,
+              "mean": 4000000,
+              "n": 3,
+              "sample_sd": 0.0,
+              "total_runs": 3,
+              "unit": "bytes"
+            }
+          },
+          "points": [
+            {
+              "execution_seconds": 328,
+              "preparation_seconds": 18,
+              "recorded_at": "2026-11-18T12:00:00Z",
+              "run_key": "sim-3-1",
+              "training_samples_per_second": 62,
+              "transfer_bytes": 4000000
+            },
+            {
+              "execution_seconds": 331,
+              "preparation_seconds": 20,
+              "recorded_at": "2026-11-18T12:01:00Z",
+              "run_key": "sim-3-2",
+              "training_samples_per_second": 63,
+              "transfer_bytes": 4000000
+            },
+            {
+              "execution_seconds": 334,
+              "preparation_seconds": 22,
+              "recorded_at": "2026-11-18T12:02:00Z",
+              "run_key": "sim-3-3",
+              "training_samples_per_second": 64,
+              "transfer_bytes": 4000000
+            }
+          ],
+          "runs": 3,
+          "strategy": "Hybrid Cache"
+        },
+        {
+          "cache_conditions": [
+            "warm verified cache"
+          ],
+          "metrics": {
+            "execution_seconds": {
+              "direction": "lower",
+              "improvement_percent": 41.784989858012175,
+              "improvement_unavailable_reason": null,
+              "mean": 287,
+              "n": 3,
+              "sample_sd": 3.0,
+              "total_runs": 3,
+              "unit": "seconds"
+            },
+            "preparation_seconds": {
+              "direction": "lower",
+              "improvement_percent": 86.95652173913044,
+              "improvement_unavailable_reason": null,
+              "mean": 12,
+              "n": 3,
+              "sample_sd": 2.0,
+              "total_runs": 3,
+              "unit": "seconds"
+            },
+            "training_samples_per_second": {
+              "direction": "higher",
+              "improvement_percent": 44.89795918367347,
+              "improvement_unavailable_reason": null,
+              "mean": 71,
+              "n": 3,
+              "sample_sd": 1.0,
+              "total_runs": 3,
+              "unit": "samples/second"
+            },
+            "transfer_bytes": {
+              "direction": "lower",
+              "improvement_percent": 99.867197875166,
+              "improvement_unavailable_reason": null,
+              "mean": 2000000,
+              "n": 3,
+              "sample_sd": 0.0,
+              "total_runs": 3,
+              "unit": "bytes"
+            }
+          },
+          "points": [
+            {
+              "execution_seconds": 284,
+              "preparation_seconds": 10,
+              "recorded_at": "2026-11-18T13:00:00Z",
+              "run_key": "sim-4-1",
+              "training_samples_per_second": 70,
+              "transfer_bytes": 2000000
+            },
+            {
+              "execution_seconds": 287,
+              "preparation_seconds": 12,
+              "recorded_at": "2026-11-18T13:01:00Z",
+              "run_key": "sim-4-2",
+              "training_samples_per_second": 71,
+              "transfer_bytes": 2000000
+            },
+            {
+              "execution_seconds": 290,
+              "preparation_seconds": 14,
+              "recorded_at": "2026-11-18T13:02:00Z",
+              "run_key": "sim-4-3",
+              "training_samples_per_second": 72,
+              "transfer_bytes": 2000000
+            }
+          ],
+          "runs": 3,
+          "strategy": "Cache-Aware Scheduling"
+        }
+      ],
+      "note": "Ratio of arithmetic means; negative means regression. Per-metric n and sample SD disclosed. Metadata compatibility is not verified experimental control or statistical significance. Cache condition and strategy are treatment variables.",
+      "reasons": [],
+      "valid": true
+    },
+    "items": [
+      {
+        "cache_condition": "disabled",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 490,
+        "id": "demo-experiment-1-1",
+        "name": "NFS Only \u00b7 run1",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 90,
+        "recorded_at": "2026-11-18T10:00:00Z",
+        "run_key": "sim-1-1",
+        "scheduling_strategy": "NFS Only",
+        "training_samples_per_second": 48,
+        "transfer_bytes": 1506000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "disabled",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 493,
+        "id": "demo-experiment-1-2",
+        "name": "NFS Only \u00b7 run2",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 92,
+        "recorded_at": "2026-11-18T10:01:00Z",
+        "run_key": "sim-1-2",
+        "scheduling_strategy": "NFS Only",
+        "training_samples_per_second": 49,
+        "transfer_bytes": 1506000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "disabled",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 496,
+        "id": "demo-experiment-1-3",
+        "name": "NFS Only \u00b7 run3",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 94,
+        "recorded_at": "2026-11-18T10:02:00Z",
+        "run_key": "sim-1-3",
+        "scheduling_strategy": "NFS Only",
+        "training_samples_per_second": 50,
+        "transfer_bytes": 1506000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "disabled",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 449,
+        "id": "demo-experiment-2-1",
+        "name": "Manual Transfer \u00b7 run1",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 65,
+        "recorded_at": "2026-11-18T11:00:00Z",
+        "run_key": "sim-2-1",
+        "scheduling_strategy": "Manual Transfer",
+        "training_samples_per_second": 50,
+        "transfer_bytes": 1506000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "disabled",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 452,
+        "id": "demo-experiment-2-2",
+        "name": "Manual Transfer \u00b7 run2",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 67,
+        "recorded_at": "2026-11-18T11:01:00Z",
+        "run_key": "sim-2-2",
+        "scheduling_strategy": "Manual Transfer",
+        "training_samples_per_second": 51,
+        "transfer_bytes": 1506000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "disabled",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 455,
+        "id": "demo-experiment-2-3",
+        "name": "Manual Transfer \u00b7 run3",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 69,
+        "recorded_at": "2026-11-18T11:02:00Z",
+        "run_key": "sim-2-3",
+        "scheduling_strategy": "Manual Transfer",
+        "training_samples_per_second": 52,
+        "transfer_bytes": 1506000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "warm verified cache",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 328,
+        "id": "demo-experiment-3-1",
+        "name": "Hybrid Cache \u00b7 run1",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 18,
+        "recorded_at": "2026-11-18T12:00:00Z",
+        "run_key": "sim-3-1",
+        "scheduling_strategy": "Hybrid Cache",
+        "training_samples_per_second": 62,
+        "transfer_bytes": 4000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "warm verified cache",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 331,
+        "id": "demo-experiment-3-2",
+        "name": "Hybrid Cache \u00b7 run2",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 20,
+        "recorded_at": "2026-11-18T12:01:00Z",
+        "run_key": "sim-3-2",
+        "scheduling_strategy": "Hybrid Cache",
+        "training_samples_per_second": 63,
+        "transfer_bytes": 4000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "warm verified cache",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 334,
+        "id": "demo-experiment-3-3",
+        "name": "Hybrid Cache \u00b7 run3",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 22,
+        "recorded_at": "2026-11-18T12:02:00Z",
+        "run_key": "sim-3-3",
+        "scheduling_strategy": "Hybrid Cache",
+        "training_samples_per_second": 64,
+        "transfer_bytes": 4000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "warm verified cache",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 284,
+        "id": "demo-experiment-4-1",
+        "name": "Cache-Aware Scheduling \u00b7 run1",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 10,
+        "recorded_at": "2026-11-18T13:00:00Z",
+        "run_key": "sim-4-1",
+        "scheduling_strategy": "Cache-Aware Scheduling",
+        "training_samples_per_second": 70,
+        "transfer_bytes": 2000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "warm verified cache",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 287,
+        "id": "demo-experiment-4-2",
+        "name": "Cache-Aware Scheduling \u00b7 run2",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 12,
+        "recorded_at": "2026-11-18T13:01:00Z",
+        "run_key": "sim-4-2",
+        "scheduling_strategy": "Cache-Aware Scheduling",
+        "training_samples_per_second": 71,
+        "transfer_bytes": 2000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      },
+      {
+        "cache_condition": "warm verified cache",
+        "comparison_protocol": "sim-controlled-v1",
+        "created_at": "2026-11-20T17:47:01.331Z",
+        "dataset_bytes": 502000000,
+        "dataset_id": "demo-images",
+        "dataset_version": "sha256-demo-v1",
+        "execution_seconds": 290,
+        "id": "demo-experiment-4-3",
+        "name": "Cache-Aware Scheduling \u00b7 run3",
+        "network_conditions": "SIMULATED 1Gbps, no injected loss",
+        "origin": "simulated",
+        "owner": "demo-student",
+        "preparation_seconds": 14,
+        "recorded_at": "2026-11-18T13:02:00Z",
+        "run_key": "sim-4-3",
+        "scheduling_strategy": "Cache-Aware Scheduling",
+        "training_samples_per_second": 72,
+        "transfer_bytes": 2000000,
+        "worker_count": 3,
+        "workload": "SIMULATED cnn,600 steps, batch32"
+      }
+    ],
+    "metric_units": {
+      "execution_seconds": "seconds",
+      "preparation_seconds": "seconds",
+      "training_samples_per_second": "samples/second",
+      "transfer_bytes": "bytes"
+    },
+    "note": "User-reported records are unverified. Simulated fixtures and submissions are separate. No hardware or original project is read.",
+    "record_fields": [
+      "run_key",
+      "name",
+      "dataset_id",
+      "dataset_version",
+      "cache_condition",
+      "network_conditions",
+      "scheduling_strategy",
+      "workload",
+      "comparison_protocol",
+      "recorded_at",
+      "origin",
+      "dataset_bytes",
+      "worker_count",
+      "preparation_seconds",
+      "transfer_bytes",
+      "training_samples_per_second",
+      "execution_seconds"
+    ],
+    "strategies": [
+      "NFS Only",
+      "Manual Transfer",
+      "Hybrid Cache",
+      "Cache-Aware Scheduling"
+    ]
+  },
+  "report": {
+    "comparison": null,
+    "generated_at": "2026-11-20T17:47:01.374Z",
+    "generated_for": "demo-student",
+    "mode": "demo",
+    "note": "No real experimental result is generated. User-reported inputs remain unverified and retain their own origin. Independent demo sources describe different replay scenarios; never join them as one incident. Report is a point-in-time projection, not a retained telemetry window. Exports regenerate current records; snapshot_at anchors replay metrics only.",
+    "origin": "simulated",
+    "report_kind": "jobs",
+    "rows": [
+      {
+        "entity": "demo-job-101",
+        "metric": "status",
+        "note": "",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "state",
+        "value": "RUNNING"
+      },
+      {
+        "entity": "demo-job-101",
+        "metric": "world_size",
+        "note": "",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "workers",
+        "value": 1
+      },
+      {
+        "entity": "demo-job-101",
+        "metric": "progress_percent",
+        "note": "",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "percent",
+        "value": 40.0
+      },
+      {
+        "entity": "demo-job-101",
+        "metric": "job.training.step",
+        "note": "Attempt2; coordinator loss/accuracy/progress. Group throughput requires all ranks; no synchronization metric.",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00.000000Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "steps",
+        "value": 240
+      },
+      {
+        "entity": "demo-job-101",
+        "metric": "job.training.epoch",
+        "note": "Attempt2; coordinator loss/accuracy/progress. Group throughput requires all ranks; no synchronization metric.",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00.000000Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "epochs",
+        "value": 4
+      },
+      {
+        "entity": "demo-job-101",
+        "metric": "job.loss",
+        "note": "Attempt2; coordinator loss/accuracy/progress. Group throughput requires all ranks; no synchronization metric.",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00.000000Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "dimensionless",
+        "value": 0.3273
+      },
+      {
+        "entity": "demo-job-101",
+        "metric": "job.accuracy",
+        "note": "Attempt2; coordinator loss/accuracy/progress. Group throughput requires all ranks; no synchronization metric.",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00.000000Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "percent",
+        "value": 78.353
+      },
+      {
+        "entity": "demo-job-101",
+        "metric": "job.training.samples_rate",
+        "note": "Attempt2; coordinator loss/accuracy/progress. Group throughput requires all ranks; no synchronization metric.",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00.000000Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "samples/second",
+        "value": 14.840579710144928
+      },
+      {
+        "entity": "demo-job-103",
+        "metric": "status",
+        "note": "",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "state",
+        "value": "QUEUED"
+      },
+      {
+        "entity": "demo-job-103",
+        "metric": "world_size",
+        "note": "",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "workers",
+        "value": 1
+      },
+      {
+        "entity": "demo-job-103",
+        "metric": "progress_percent",
+        "note": "",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00Z",
+        "source_id": "demo-jobs-v1",
+        "status": "unavailable",
+        "unit": "percent",
+        "value": null
+      },
+      {
+        "entity": "demo-job-105",
+        "metric": "status",
+        "note": "",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "state",
+        "value": "COMPLETED"
+      },
+      {
+        "entity": "demo-job-105",
+        "metric": "world_size",
+        "note": "",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "workers",
+        "value": 1
+      },
+      {
+        "entity": "demo-job-105",
+        "metric": "progress_percent",
+        "note": "",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T17:47:00Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "percent",
+        "value": 100.0
+      },
+      {
+        "entity": "demo-job-105",
+        "metric": "job.training.step",
+        "note": "Attempt1; coordinator loss/accuracy/progress. Group throughput requires all ranks; no synchronization metric.",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T16:47:00.000000Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "steps",
+        "value": 600
+      },
+      {
+        "entity": "demo-job-105",
+        "metric": "job.training.epoch",
+        "note": "Attempt1; coordinator loss/accuracy/progress. Group throughput requires all ranks; no synchronization metric.",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T16:47:00.000000Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "epochs",
+        "value": 10
+      },
+      {
+        "entity": "demo-job-105",
+        "metric": "job.loss",
+        "note": "Attempt1; coordinator loss/accuracy/progress. Group throughput requires all ranks; no synchronization metric.",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T16:47:00.000000Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "dimensionless",
+        "value": 0.1565
+      },
+      {
+        "entity": "demo-job-105",
+        "metric": "job.accuracy",
+        "note": "Attempt1; coordinator loss/accuracy/progress. Group throughput requires all ranks; no synchronization metric.",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T16:47:00.000000Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "percent",
+        "value": 84.857
+      },
+      {
+        "entity": "demo-job-105",
+        "metric": "job.training.samples_rate",
+        "note": "Attempt1; coordinator loss/accuracy/progress. Group throughput requires all ranks; no synchronization metric.",
+        "origin": "simulated",
+        "sample_at": "2026-11-20T16:47:00.000000Z",
+        "source_id": "demo-jobs-v1",
+        "status": "available",
+        "unit": "samples/second",
+        "value": 43.23555555555556
+      }
+    ],
+    "snapshot_at": "2026-11-20T17:47:00Z",
+    "title": "Job execution",
+    "watermark": "SIMULATED \u00b7 DEMO REPORT"
+  }
+}

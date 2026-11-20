@@ -12,6 +12,7 @@ Commands in these guides run from the repository root unless stated otherwise.
 | [Supervisor demo](storage/14-supervisor-demo.md) | Ten-minute walkthrough and measured two-Pi v8 results |
 | [Project map](project-map.md) | File-by-file responsibilities and optional components |
 | [Website](student-interface.md) | Startup, accounts, dashboard, uploads and walkthroughs |
+| [Remote Recovery](remote-recovery.md) | Admin-only manual power requests, mock mode, MQTT and ESP32 firmware |
 | [Training examples](training-examples.md) | Run regression, binary classification and CNN jobs |
 | [Integration walkthrough](integration-instructions.md) | Submit baseline/recovery jobs and compare results |
 

@@ -1,0 +1,12 @@
+.venv/
+.cache/
+var/
+__pycache__/
+*.py[cod]
+.env
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+# Keep the Phase7 import template despite the enclosing repository's CSV ignore.
+!/examples/experiment-template.csv

@@ -10,7 +10,7 @@ NODES=('pi01','pi02','pi03')
 
 
 def token(value):
-    if not isinstance(value,str) or not 32<=len(value)<=256 or not value.isascii() or any(c.isspace() for c in value):raise ValueError('Live tokens need32–256ASCII characters without whitespace')
+    if not isinstance(value,str) or not 32<=len(value)<=256 or not value.isascii() or any(not 33<=ord(c)<=126 for c in value):raise ValueError('Live tokens need32–256visible ASCII characters without whitespace')
     return value
 
 

@@ -46,7 +46,9 @@ def snapshot(db):
     return {'schema_version':1,'origin':'simulated','source_id':'demo-recovery-v1','clock':clock(db),'nodes':nodes,'events':events,'attempts':attempts,
             'migrations':[{'job_id':row['job_id'],'from_worker':row['from_worker'],'to_worker':row['to_worker'],'checkpoint_step':row['checkpoint_step'],
                            'simulated_at':row['simulated_at'],'origin':'simulated','action_id':row['action_id']} for row in attempts if row['from_worker']!=row['to_worker']],
-            'controls':{'demo_only':True,'simulated_actions_enabled':True,'live_power_controls':False,'external_command_transport':False},
+            'controls':{'demo_only':True,'simulated_actions_enabled':True,'live_power_controls':False,'external_command_transport':False,'actions':list(ACTIONS)},
+            'limits':{'events':100,'attempts':50},
+            'counts':{'events':db.execute('SELECT COUNT(*) FROM recovery_events').fetchone()[0],'attempts':db.execute('SELECT COUNT(*) FROM recovery_attempts').fetchone()[0]},
             'note':'Local recovery lab; actions do not modify job analytics, worker agents or other independent page replays.'}
 
 

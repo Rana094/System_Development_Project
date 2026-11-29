@@ -1,8 +1,10 @@
 """Independent application factory. No collectors or original application imports."""
 from pathlib import Path
 import uuid
+import gzip
+from urllib.parse import urlsplit
 
-from flask import Flask, abort, g, send_from_directory
+from flask import Flask, abort, g, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 
 from .api import api
@@ -13,6 +15,7 @@ from . import job_api
 from . import operations_api
 from . import experiment_api
 from . import live_api
+from . import application_api
 from .live_runtime import LiveRuntime
 from .config import PROJECT_ROOT, load_settings
 from .database import initialize_database
@@ -37,9 +40,23 @@ def create_app(overrides=None):
     @app.before_request
     def request_id():
         g.request_id = uuid.uuid4().hex
+        # Validate raw Host, never Forwarded headers. Explicit parsing also supports
+        # bracketed IPv6 (the installed Werkzeug trusted-host matcher splits IPv6 refs).
+        try:
+            host=urlsplit('http://'+request.environ.get('HTTP_HOST',''))
+            if (host.hostname not in {'localhost','127.0.0.1','::1',settings.bind}
+                or host.username is not None or host.password is not None or host.path
+                or host.query or host.fragment or host.port is not None and not 1<=host.port<=65535):abort(400)
+        except ValueError:abort(400)
 
     @app.after_request
     def headers(response):
+        # Compress only bounded synthetic history responses, never auth/private data.
+        if request.path in ('/api/monitoring/v1/metrics/history','/api/monitoring/v1/admin/nfs/history') and settings.mode!='live' and response.status_code==200:
+            response.vary.add('Accept-Encoding')
+            if request.accept_encodings['gzip']>0 and len(response.get_data())>=65536:
+                response.set_data(gzip.compress(response.get_data(),compresslevel=3,mtime=0))
+                response.headers['Content-Encoding']='gzip'
         response.headers['X-Request-ID'] = g.request_id
         response.headers['Cache-Control'] = 'no-store'
         response.headers['X-Content-Type-Options'] = 'nosniff'
@@ -78,7 +95,7 @@ def create_app(overrides=None):
     @app.get('/<path:path>')
     def frontend(path):
         # API/asset misses must never be returned as a successful SPA document.
-        if path == 'api' or path.startswith(('api/', 'assets/')) or Path(path).suffix:
+        if path == 'api' or path.startswith(('api/', 'assets/')) or Path(path).suffix or any(part.startswith('.') for part in Path(path).parts):
             abort(404)
         if not (dist / 'index.html').is_file():
             abort(503)

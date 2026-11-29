@@ -6,6 +6,10 @@ from .operations_store import json_text
 
 MAX_GAP_SECONDS=15
 
+
+def finite_number(value):
+    return type(value) in (int,float) and (type(value) is int or math.isfinite(value))
+
 @dataclass(frozen=True)
 class Observation:
     metric: str
@@ -23,7 +27,7 @@ class Observation:
         for value in (self.source_id,self.entity_id,self.sample_id,self.epoch):
             if type(value) is not str or not re.fullmatch('[A-Za-z0-9_.:-]{1,120}',value):raise ValueError('Invalid observation identity')
         for value in (self.sampled_at,self.observed_at,self.value):
-            if value is not None and (type(value) not in (int,float) or not math.isfinite(value) or value<0):raise ValueError('Invalid observation scalar')
+            if value is not None and (not finite_number(value) or not 0<=value<=2**53-1):raise ValueError('Invalid observation scalar')
         if self.origin not in ('simulated','actual') or self.sampled_at is None:raise ValueError('Invalid observation provenance/time')
 
 
@@ -99,7 +103,7 @@ def rule_values(rule,body):
     for key in ('revision','duration_seconds','resolve_seconds'):
         if type(body[key]) is not int or not (1<=body[key]<=2147483647 if key=='revision' else 0<=body[key]<=3600):raise ValueError('Invalid integer rule duration/revision')
     for key in ('warning','critical','hysteresis'):
-        if type(body[key]) not in (int,float) or not math.isfinite(body[key]):raise ValueError('Thresholds must be finite numbers')
+        if not finite_number(body[key]):raise ValueError('Thresholds must be finite numbers')
     if type(body['enabled']) is not bool:raise ValueError('Enabled must be boolean')
     w,c,h=(body[key] for key in ('warning','critical','hysteresis'))
     if rule['kind']=='boolean':

@@ -42,7 +42,7 @@ def rule_document(row):
 @api.get('/admin/recovery')
 def recovery_snapshot():
     admin();checked_args([])
-    with transaction() as db:return success(recovery_demo.snapshot(db))
+    with transaction(readonly=True) as db:return success(recovery_demo.snapshot(db))
 
 
 @api.post('/admin/recovery/demo-actions')
@@ -60,8 +60,11 @@ def recovery_action():
 @api.get('/admin/alerts/rules')
 def alert_rules():
     admin();checked_args([])
-    with transaction() as db:return success({'schema_version':1,'origin':'simulated','items':[rule_document(row) for row in db.execute('SELECT * FROM alert_rules ORDER BY id')],
-                                             'evaluation_mode':'explicit_simulation_clock','live_sources_available':False})
+    with transaction(readonly=True) as db:return success({'schema_version':1,'origin':'simulated','items':[rule_document(row) for row in db.execute('SELECT * FROM alert_rules ORDER BY id')],
+                                             'evaluation_mode':'explicit_simulation_clock','live_sources_available':False,
+                                             'scenarios':alert_demo.SCENARIOS,'step_seconds':10,'max_steps':31,
+                                             'entities':[*recovery_demo.NODES,'pi03-inputs','collector-demo'],
+                                             'clock':recovery_demo.clock(db)})
 
 
 @api.put('/admin/alerts/rules/<rule_id>')
@@ -102,7 +105,7 @@ def alerts_list():
         if acknowledgment not in ('acknowledged','unacknowledged'):raise ApiError(400,'BAD_REQUEST','Unknown acknowledgment filter.')
         filters.append('a.acknowledged_at IS '+('NOT NULL' if acknowledgment=='acknowledged' else 'NULL'))
     limit=integer_arg('limit',100,200);where=' WHERE '+' AND '.join(filters) if filters else ''
-    with transaction() as db:
+    with transaction(readonly=True) as db:
         count=db.execute('SELECT COUNT(*) FROM alerts a'+where,values).fetchone()[0]
         rows=db.execute('''SELECT a.*,r.label,r.unit,CASE WHEN a.status='active' THEN s.data_status ELSE 'historical' END AS data_status,
             CASE WHEN a.status='active' THEN s.last_sample_at ELSE a.resolved_at END AS last_sample_at,
@@ -142,7 +145,7 @@ def alert_history():
         if kind not in ('opened','escalated','downgraded','resolved','acknowledged','configuration_superseded'):raise ApiError(400,'BAD_REQUEST','Unknown alert event filter.')
         filters.append('e.kind=?');values.append(kind)
     where=' WHERE '+' AND '.join(filters) if filters else ''
-    with transaction() as db:
+    with transaction(readonly=True) as db:
         rows=db.execute('''SELECT e.*,a.rule_id,a.entity_id,a.source_id,a.origin FROM alert_events e JOIN alerts a ON a.id=e.alert_id'''+where+' ORDER BY e.id DESC LIMIT ?',(*values,limit+1)).fetchall()
         items=[]
         for row in rows[:limit]:

@@ -30,7 +30,14 @@ class LiveRuntime:
     def poll_once(self):
         if not self.poll_lock.acquire(blocking=False):return False
         try:
-            with ThreadPoolExecutor(max_workers=3,thread_name_prefix='monitoring-read') as pool:list(pool.map(self.poll_node,self.config.nodes))
+            with self.lock:
+                now=self.monotonic()
+                def due(node):
+                    kinds=([ 'agent_health' ] if node.agent_url else [])+(['agent_resources'] if node.read_resources else [])+(['sidecar'] if node.sidecar_url else [])
+                    return any(now>=self.states.get((node.id,kind),{}).get('next_poll',0) for kind in kinds)
+                ready=[node for node in self.config.nodes if due(node)]
+            if ready:
+                with ThreadPoolExecutor(max_workers=3,thread_name_prefix='monitoring-read') as pool:list(pool.map(self.poll_node,ready))
             return True
         finally:self.poll_lock.release()
     def poll_node(self,node):

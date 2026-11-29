@@ -1,87 +1,81 @@
 # Current status
 
-Updated2026-11-21, Asia/Dhaka.
-**Phase8 implementation — COMPLETE_VERIFIED:Live Node and NFS Monitoring.**
-Hardware verification is separately PENDING where inaccessible/uninstalled, per the
-user's explicit fixture-completion exception. Phases0–5/7 COMPLETE_VERIFIED;
-Phase6 IN_PROGRESS; Phases9–10 NOT_STARTED. STOP after Phase8.
+Updated2026-11-29, Asia/Dhaka.
+**Phase6 resumed completion — COMPLETE_VERIFIED. STOP after this assignment.**
+Phases0–10 now pass their recorded implementation/acceptance scopes. This does not claim
+real hardware/private-source readiness or original website integration. Only dedicated
+/checkpoints and /settings remain unrelated placeholders. Original project unchanged.
 
-## Implemented and working
+## Completed Phase6
 
-- Read-only existing agent /health,/resources adapters; exact piXX identity checks,
-  safe projections, rounded GiB labels and deliberately unavailable ambiguous network rates.
-- Optional standalone dependency-free Linux sidecar:aggregate/per-core CPU, RAM/swap,
-  recognized CPU thermal, uptime, confirmed local-root disk, per-NIC RX/TX, kernel mount
-  catalog/per-mount NFS payload/RPC counters and sampled collector heartbeat.
-- Supported mountstats1.0/1.1 and RPC8/9column layouts, exact unsigned64 decimal counters,
-  epoch/reset/missing gaps, remote monotonic elapsed, completed RPC RTT/retransmissions.
-  No NIC-wide traffic called NFS throughput, server role guessed or NFS payload probe.
-- Explicit bounded polling, separate agent/sidecar failures, freshness/backoff and120point
-  memory histories. Configured sidecar primary never silently falls back to agent/demo.
-- Separate actual /live API/UI with independent bearer admin/student roles. Student
-  aggregate only; demo cookie never authorizes details. Tokens page-memory only.
-- Demo no live config/network. Live actual-only; hybrid separate simulation and actual
-  surfaces. Existing Phase7 reports remain simulated, not renamed actual reports.
-- Config examples, foreground start, local sidecar packaging/launch/service template,
-  per-Pi manual instructions and private non-overwriting monitoring-token helper.
-- No schema migration (monitoringv3 preserved), dependency addition or original import.
+- Functional /recovery and /power shared Recovery & Power Monitoring workspace. Three
+  workers show separate recorded demo connectivity,agent health,ESP32 fixture,simulated
+  power and actual electrical unknown. Actual ESP32 is NOT_INSTRUMENTED.
+- Clearly SIMULATED demo-admin power/recovery actions, safe idempotent request retries,
+  persisted failure/recovery/attempt/checkpoint/migration timelines and worker filtering.
+  Power card action leaves heartbeat/connectivity unchanged; copy is not restore.
+- New /alerts:all8rule editor,server-owned scenario evaluator,explicit +10s clock,
+  active/resolved/unacknowledged counts,filters,pending durations,acknowledgment and
+  monitoring-local notification/lifecycle history. No external delivery or permissions.
+- Configuration uses optimistic revision and reload on conflict; superseded instances
+  are configuration changes, not health recovery. Critical escalation resets ack.
+- All global operations withheld from demo student. Role changes abort/clear UI data.
+  Mutations CSRF protected; API denies live/hybrid before DB; all6mode/page browser cases
+  show disabled controls without fetching simulated operations. No actual command exists.
+- Existing SQLitev3/schema/checksums,engine semantics and later phases preserved. Only
+  additive catalogs/limits/counts and true UI flags; highest capabilities phase remains10.
+  No new dependency,migration,collector,instrumentation or original integration.
 
-## Verified checks
+## Latest verification
 
-- Baseline141Python+98frontendPASS. Final170Python+113frontendPASS (283total), no skips/failures.
-- New backend29 tests:kernel parser/unit semantics/CPU guest+iowait/reset/swap/NIC/NFS
-  missing/invalid/epoch/scope, sidecar-only read allowlist/root NFS skip, privacy/identity/
-  finite values, LiveNfsCollector protocol, counter elapsed, poll/no-fallback/stale/backoff/
-  history/mount disappearance/restart, config bounds/demo ignore, bearer roles/hybrid,
-  read-only cache API/no DB/network, proxy/redirect/body/JSON controls, sidecar cached GET/
-  auth/405, foreground live+hybrid startup and private token-helper path/no-overwrite safety.
-- Frontend113PASS:14new live interactions plus1new route case; actual UI/access/no demo
-  authority, token/cookies/storage, admin/student, node selection, NFS metadata, chart
-  gaps/timestamps, loading/error/retry/logout/deep links. Production build77modulesPASS.
-- Real HTTP fixture tests verify live/hybrid foreground startup plus SPA/API on loopback;
-  previous default8091/configured-port/occupied-listener/safe lifecycle tests retained.
-- Browser1280x900/390x844PASS using actual pi01:1of3 source coverage, actual CPU/RAM/
-  thermal/root values, unavailable pi02/pi03, honest NFS catalog unsupported/unavailable,
-  native mobile menu and token clearing. Width1265<=1280 and375<=390; no page overflow.
-  Application console warnings/errors empty. Viewport reset, temporary tab closed,
-  token cleared and owned live foreground preview stopped.
-- Local package script PASS, four deployment files prepared under var/sidecar-bundle;
-  packaged --help PASS. No transfer/install/enable operation on any Pi.
-- Documentation and original-isolation acceptance PASS:482original hashes/status unchanged;
-  23new+24modified files confined to monitoring-lab, no removals.
+- Baseline236Python+115frontend PASS; preexisting Phase9/10 dirty work preserved.
+- Final250Python PASS18.318s +140frontend PASS4.65s =390automated checks, no skips or
+  remaining failures.83module production build/typecheck PASS.14new backend tests and
+  24new operations UI tests plus1new route case. Existing25hardening/engine tests retained.
+- Real HTTP startup includes alert evaluation,ack and persistence across stop/restart.
+  Unit/API coverage includes warning/critical/duration/hysteresis/dedup/offline/missing/
+  stale/epoch/ack/revision/reopen,source guards,mode/role/CSRF,action retry/conflict,safe
+  signals and checkpoint/migration distinction. v1–v3 migration/unknown-schema tests PASS.
+- Browser1280x900/390x844 PASS:signals,power-vs-connectivity,recovery timelines,15warning
+  alerts/ack,CPU82revision2save/reload,critical/offline scenario,local history,mobile rule
+  editing,student isolation and all6live/hybrid disabled routes. No overflow desktop
+ 1265<=1265/mobile375<=375; final demo console no warnings/errors.
+- Temporary tab closed,viewport reset,3own foreground preview processes stopped.
+  No hardware/original services contacted or controlled; no external notifications sent.
+- Documentation/link/JSON/handoff/diff audit PASS;482original hashes unchanged.
+ 9new+26modified monitoring files for this resumed session, none removed; existing dirty
+  work retained. No commit/push. Full manifest:handovers/phase-06.md.
 
-## Actual verification matrix
+## Failures corrected
 
-| Source/check | Verification |
-|---|---|
-| pi01 existing health/resources identity + normalized adapter | PASS; actual read-only GET and real browser/history evidence |
-| pi02 existing agent, checked-in Tailscale + NFS-client LAN addresses | PENDING; connections failed/timed out, no hardware state inferred |
-| pi03 existing agent, same two inspected profiles | PENDING; connections failed/timed out |
-| Sidecar deployed/running on pi01/pi02/pi03 | PENDING; deliberately not installed |
-| Real Pi per-core/swap/uptime/independent NIC/kernel/NFS statistics | PENDING; fixtures/loopback only for Pi wire contract |
-| Local Linux sampler | PASS16cores/RAM/uptime/NIC/local root; thermal unavailable, zero NFS mounts observed; local-validation-host only |
-| Actual NFS server identity, responsiveness, per-mount RPC/throughput | PENDING; no server assumed or payload probe performed |
+Initial build had4nullable-capability routing errors; guarded capability access corrected.
+Later typecheck caught a test-only unsupported getByRole exact option; removed. First
+frontend140run:136PASS/4FAIL due duplicate-text assertions and wrong fixture alert ID
+following filters; corrected queries/fixture binding and verified actual revision reload.
+Focused24/full140 then PASS. No new backend failures:14focused/full250 PASS.
 
-Ignored evidence:var/phase-08/hardware-check.json,actual-agent-pi01.json,
-local-kernel-snapshot.json,live-desktop.png,live-workers-desktop.png,
-nfs-unavailable-desktop.png,live-mobile.png,isolation-audit.json; full test logs in var/.
+## Remaining limits (outside completed Phase6 demo scope)
 
-## Earlier failures and limits
-
-Initial build failed on nullable capabilities check; fixed before build77modulesPASS.
-Initial new backend25PASS/1FAIL:privacy test matched the word allocation in a note,
-not an exposed field. Correct key assertion; subsequent/final suites PASS.
-Browser direct storage inventory unsupported in read-only DOM tooling; unit tests verify
-empty local/sessionStorage, native AX/DOM verified cleared token. No failing app check.
-Phase6 UI/full engine acceptance still incomplete. No live jobs/cache/recovery/control,
-original auth integration, persistent telemetry or automatic install. Source failure/
-unknown temperature/NFS metrics remain explicit missing. IPv4 loopback tested; other
-transport/deployed namespace/kernel versions require operator verification.
+Live alert evaluation,actual ESP32 connection/electrical sensors/real power transport and
+external notification delivery are not implemented. Live/hybrid controls stay disabled.
+Original auth/sidebar/proxy/SSO/private source access unchanged. Actual Pi sidecars/NFS/
+collector overhead and private owner/snapshot verification remain pending as before.
+Current simulated incidents are independent of other demo page replays, not real jobs.
+Own alert/recovery records persist without auto-pruning; live resource120point histories
+remain volatile. No telemetry schema migration/retention or unrelated placeholder added.
 
 ## Exact next action
 
-STOP after Phase8. Optional operator manually installs sidecar in NEW per-Pi directories,
-configures independent source tokens/addresses and records PENDING checks before claiming
-full hardware coverage. No Phase9 work authorized. No commit/push performed.
-Suggested checkpoint:feat(monitoring): add read-only live node and NFS collectors.
-Full changed-file manifest and test commands:handovers/phase-08.md.
+STOP after Phase6 completion. See current HANDOFF,phase-06 handover,LIMITATIONS readiness
+and DEPLOYMENT for demonstration. Future real-source/integration or other feature work
+requires a separate explicit assignment. Never auto commit/push or modify original system.
+Suggested checkpoint:feat(monitoring): complete demo recovery power and alerts workflows.
+
+## Authorized Git checkpoint — 2026-11-29
+
+User explicitly requested commit and push using their GitHub account. Scope is accumulated
+monitoring-only Phase9/10/resumed6 work; no new feature implementation. Remote main verified
+at189680726c48afc2d0e021eed5980e4d02199e60 before staging. GitHub identity Rana094 verified.
+Current documentation suite3PASS; previous250Python/140frontend/build results retained,
+not rerun in this Git-only session. Commit title:feat(monitoring): complete standalone
+monitoring workflows. Original application files remain outside the staged scope.

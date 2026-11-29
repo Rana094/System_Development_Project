@@ -182,7 +182,10 @@ describe('demo cluster and node dashboards',()=>{
     fireEvent.change(screen.getByRole('slider',{name:'Inspect CPU & RAM history sample'}),{target:{value:'0'}});
     expect(screen.getByText(/CPU 40.0% · RAM 40.0% · simulated/)).toBeTruthy();
     const chart=screen.getByRole('region',{name:'CPU & RAM history'});
-    expect(within(chart).getByText('CPU (percent)')).toBeTruthy();
+    expect(chart.querySelector('tbody')).toBeNull();
+    await userEvent.click(within(chart).getByText('View accessible data table'));
+    await within(chart).findByText('CPU (percent)');
+    expect(chart.querySelector('tbody')).not.toBeNull();
   });
   it('does not bridge missing points and formats units without fabricated zeros',()=>{
     const path=linePath([metric('node.cpu.utilization',40),metric('node.cpu.utilization',null),metric('node.cpu.utilization',60)],100);

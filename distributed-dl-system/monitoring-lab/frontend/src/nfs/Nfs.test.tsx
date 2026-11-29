@@ -141,7 +141,9 @@ describe('NFS page and mount filtering',()=>{
     open('/nfs?scenario=counter_reset&mount_id=pi01-scratch');await screen.findByText(/Counter reset detected at 1 sample boundary/);
     fireEvent.change(screen.getByRole('slider',{name:'Inspect RPC round-trip time sample'}),{target:{value:'1'}});
     expect(screen.getByText(/Observation-weighted mean — · simulated/)).toBeTruthy();
-    expect(within(screen.getByRole('region',{name:'RPC round-trip time'})).getByText('Observation-weighted mean (ms)')).toBeTruthy();
+    const chart=within(screen.getByRole('region',{name:'RPC round-trip time'}));
+    await userEvent.click(chart.getByText('View accessible data table'));
+    await chart.findByText('Observation-weighted mean (ms)');
   });
   it('shows loading, error and retry states without fixture substitution',async()=>{
     failure=true;open();await screen.findByText('NFS fixture unavailable');

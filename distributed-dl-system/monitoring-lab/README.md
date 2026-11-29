@@ -4,8 +4,8 @@ Independent DL Cluster monitoring application. Phases2–5 implement functional 
 Cluster Overview, Pi Node Inspector, NFS Storage, Cache Explorer, Jobs & Training and Scheduler Decisions dashboards, deterministic backend
 metrics, shared charts/cards, history, offline/stale/missing states and synthetic
 student/admin identities. No original website, Raspberry Pi, NFS, broker or hardware is used.
-Phase7 adds Experiments/Reports and CSV/JSON exchange. Phase6 backend is partial;
-its UI/full acceptance remain IN_PROGRESS. Phase8 adds independent read-only live node/NFS
+Phase7 adds Experiments/Reports and CSV/JSON exchange. Resumed Phase6 completes demo
+Recovery/Power and Alerts/Notifications UI and full acceptance. Phase8 adds independent read-only live node/NFS
 adapters and bearer roles; original-account/job integration remains unimplemented.
 
 ## Requirements and install
@@ -296,3 +296,60 @@ MONITORING_MODE=live MONITORING_SOURCES=config/live-agents.inspected-example.jso
 pi01 existing health/resources adapter verified; Pi02/Pi03 checks and ALL Pi sidecar/NFS
 verification remain PENDING. No Pi installation/restart, NFS change or job interruption.
 See [Phase8 handover](docs/handovers/phase-08.md). STOP after Phase8; Phase6 remains incomplete.
+
+
+## Phase9 — Read-only live application adapters
+
+See [Live Application Data](docs/LIVE_APPLICATION_DATA.md) for authorization, supported
+source formats, coherent snapshot publication and unavailable instrumentation.
+New GET APIs under `/api/monitoring/v1/live/application` expose exact-owner datasets/
+cache coverage, jobs/ranks/attempts, final summaries/available epoch history, checkpoint
+journal records and recovery headers. Scheduler history/reasons, real chunk proof,
+cache lookup hit counts and synchronization latency remain NOT_INSTRUMENTED.
+
+Default closed: no actual application owner grants/snapshots were supplied. Neither
+Demo administrator nor Phase8 infrastructure tokens authorize private job/cache data.
+Explicit expiring owner grants and monitoring-local sealed snapshots are required.
+No original database is opened, migrated or copied by this application; no job paths,
+pickles or arbitrary logs are read. New publications appear on the next authorized GET.
+Existing website, jobs, cache, schemas, Pis and original auth remain unchanged.
+
+No new UI/report integration in this adapter phase. Existing demo pages/exports stay
+simulated; use the documented API client workflow for actual authorized snapshots.
+[Phase9 handover](docs/handovers/phase-09.md). STOP after Phase9; Phase6 remains incomplete.
+
+
+## Phase10 — Final hardening and integration readiness
+
+Read [deployment](docs/DEPLOYMENT.md), [test/performance evidence](docs/TEST_RESULTS.md),
+[feature readiness and limits](docs/LIMITATIONS.md), and [future integration guide](docs/INTEGRATION_GUIDE.md).
+All original10routes plus3added routes tested; /checkpoints,/recovery,/power,/settings
+remain placeholders, alerts/recovery backend only. Phase6 remains IN_PROGRESS.
+
+Hardening keeps loopback/Host/auth/owner/CSRF/read-only/control boundaries; observation
+GETs avoid write reservations, waiting sources skip worker threads, bounded synthetic
+history negotiates gzip and collapsed chart tables avoid hidden-row rendering. No schema
+migration or actual website integration. scripts/backup_monitoring.py supports fresh
+recognized own-DB backups; scripts/measure_monitoring.py measures only local fixture
+processes/local sampler, never real Pi overhead. Live120point history is volatile and
+not included in SQLite backup; persistent own records/logs have no auto-pruning.
+
+No Pi deployment or original changes. Actual private auth/snapshots, real Pi sidecars/NFS,
+SSO/prefix/embed/proxy/public network integration still require separate work/verification.
+[Phase10 handover](docs/handovers/phase-10.md). STOP after this phase; never auto commit/push.
+
+
+## Completed Phase6 — Recovery, Power and Alerts
+
+Choose **Demo administrator** and open `/recovery` or `/power` for separate node/agent/
+ESP32/simulated-power signals, failure/checkpoint/recovery/migration timelines and clearly
+SIMULATED actions. No real reboot, relay or ESP32 command exists. Electrical power unknown.
+
+Open `/alerts` for all8threshold rules, explicit deterministic scenario evaluations,
+status/severity/rule/entity/ack filters, pending durations, acknowledgment, local history
+and notification counts. Default3steps advances30simulated seconds, not wall time. Rule
+edits use revision conflict checks; configuration change is not health recovery. All
+records/configs persist in monitoring SQLite. Local inbox only, no external notifications.
+Live/hybrid views show disabled controls and fetch no simulated operations. No actual
+source fallback or original website changes. Phase6 COMPLETE_VERIFIED; only dedicated
+/checkpoints and /settings remain unrelated placeholders. [Current Phase6 handover](docs/handovers/phase-06.md).

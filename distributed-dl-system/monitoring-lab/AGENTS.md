@@ -43,27 +43,19 @@ proposals and unknowns. Never invent an existing API or metric.
 - Do not deploy/install on Pis, SSH to administer them, mount/unmount NFS, restart
   services, submit/stop jobs, renew leases, enroll caches, or publish MQTT commands.
 - No destructive commands. No automatic commit, push, deployment, or integration.
-- Execute only the phase explicitly requested. Phase 0 is documentation only:
-  no UI, backend scaffold, collectors, dependency installation, or application startup.
-  Phases 0–5 are COMPLETE_VERIFIED. Phase 2 implements the assigned demo
-  cluster/node dashboard phase (ADR-021–024), with synthetic role boundaries and
-  backend history. Other feature pages and live integration remain future work.
-  The explicit Phase 3 assignment implements only the demo NFS Storage dashboard,
-  NFS schemas/deltas/collector interface and tests (ADR-025–029). The explicit
-  Phase 4 assignment implements demo Cache Explorer and its adapter contract
-  (ADR-030–032), superseding the earlier live-resource plan. Phase 5 explicitly
-  implements demo Jobs & Training and Scheduler Decisions (ADR-033–036).
-  Phase6 was interrupted and remains IN_PROGRESS (backend only; no UI acceptance).
-  The explicit Phase7 assignment implements Experiments and Reports (ADR-041–044).
-  Phase7 is COMPLETE_VERIFIED; preserve the incomplete Phase6 state.
-  Explicit Phase8 now authorizes read-only node/NFS adapters and optional sidecar
-  artifacts (ADR-045–050), replacing planned ESP32 observation. Phase8 implementation
-  and fixture/accessibly real-source tests are COMPLETE_VERIFIED; uninstalled/unreachable
-  hardware checks remain PENDING under the user's explicit acceptance exception.
-  Stop after Phase8 and await a new assignment. Do not deploy sidecar
-  or change original agents/NFS/jobs. Live/hybrid use independent monitoring tokens;
-  synthetic identities never authorize actual data. Stop after Phase8; keep9–10 NOT_STARTED.
-  See STATUS/HANDOFF for tested completion state.
+- Execute only the phase explicitly requested. Phase0 was documentation only; its
+  historical no-implementation boundary is unchanged. Phases0–5/7/8/9/10 passed their
+  recorded scopes. Interrupted Phase6 was explicitly resumed after Phase10 (2026-11-29,
+  ADR-064–066) and is now COMPLETE_VERIFIED for demo recovery/power/alerts acceptance.
+  All phase statuses refer to tested scope, not blanket production/hardware readiness.
+- Completed Phase6 provides /recovery,/power and /alerts. Global operations are demo-admin
+  only with CSRF for writes; live/hybrid simulation/data access and controls disabled.
+  Actual electrical/ESP32 state remains unknown, and no real power transport exists.
+  Preserve later-phase hardening/owner adapters/provenance. Only /checkpoints,/settings
+  remain unrelated placeholders. STOP after Phase6; no new integration/deployment.
+- Read docs/INTEGRATION_GUIDE.md,DEPLOYMENT.md,TEST_RESULTS.md,LIMITATIONS.md before future
+  operational/integration work. No original auth/sidebar/proxy/public exposure installed.
+  Hardware/private application checks remain pending as STATUS/HANDOFF specify.
 - Future integration is a design boundary. Phase 10 does not authorize integration.
 
 ## Permanent product rules
@@ -95,7 +87,7 @@ proposals and unknowns. Never invent an existing API or metric.
   Preserve per-mount/source/namespace/epoch counter identity, exact integer counters,
   timestamped delta windows, missing/reset gaps and covered/selected mount counts.
   READ/WRITE payload is never NIC traffic. RTT and retry fractions use weighted
-  counter deltas, not averages of per-mount means. No live NFS collector or probe.
+  counter deltas, not averages of per-mount means. Phase3 replay activates no live collector; Phase8 requires explicit configuration.
 - Cache coverage needs a bound immutable manifest and fresh verified inventory.
   Whole-file evidence must match digest/size; chunk evidence must match trusted
   manifest chunk digest/range and verification. Union overlaps and deduplicate
@@ -104,10 +96,10 @@ proposals and unknowns. Never invent an existing API or metric.
 - Application cache, Linux FS-Cache and NFS storage are distinct provenance layers.
   Never sum their storage/hits/savings. Kernel cache reads/writes are not lookup
   hits/misses. Savings estimates describe a stated logical reuse assumption, never
-  measured network reduction. No live CacheRegistryAdapter implementation exists.
+  measured network reduction. Phase9 uses a separately namespaced actual-record snapshot adapter; see LIVE_APPLICATION_DATA.
 - Job/attempt/rank ownership applies to counts, details, history, checkpoints,
   recovery events and logs; cross-owner jobs return404. Global scheduler traces
-  require admin. No live JobMonitoringAdapter/SchedulerDecisionAdapter exists.
+  require admin. Phase9 provides owner-scoped actual snapshots; unavailable scheduler traces stay NOT_INSTRUMENTED.
 - Keep attempt histories separate. DDP coordinator metrics are not fabricated
   global reductions; full-group throughput needs every rank's aligned sample
   counters. Never infer synchronization metrics. Candidate/copied checkpoints are

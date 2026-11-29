@@ -192,3 +192,114 @@ CSV template is explicitly unignored inside monitoring-lab because the parent ig
   Mount presence is metadata, not proof of NFS I/O health. Server addresses/aliases are
   config metadata, never assumed Pi role or automatically probed. Hardware tests may
   remain PENDING under the explicit user acceptance exception, with fixture evidence.
+
+## Phase9 Live Application Data Adapters — 2026-11-21
+
+- ADR-051: Explicit Phase9 replaces planned generic hardening with read-only cache/
+  dataset/job/summary/checkpoint/recovery/scheduler adapters. No original import,
+  schema change, instrumentation, service call or payload deserialization. Phase6
+  remains incomplete. Source findings refer to inspected code, not deployed schemas.
+- ADR-052: Never open an active original SQLite/WAL file:even read-only opens can
+  touch sidecars. Accept only operator-provided coherent, sealed rollback-mode SQLite
+  images under monitoring-lab/var, referenced by a hash/capture-time publication.
+  Read bounded regular no-follow/non-hardlinked files, verify hashes/stability and
+  deserialize into query-only, authorizer-restricted memory SQLite. No source DB API,
+  backup/checkpoint helper or main-file-only WAL copy. Atomic publication updates
+  are detected per request; old capture times cannot be renewed by file mtime.
+- ADR-053: Actual application endpoints default disabled. Separate expiring owner-only
+  bearer grants are provisioned by a trusted operator with actual owner authorization;
+  no automatic mapping, multi-user app-admin role, demo identity or infrastructure-token
+  reuse. Filter jobs and every child query by exact owner before counts/serialization.
+  Dataset access conservatively owner-only; current shared-reader ACL integration deferred.
+  No real owner grants/snapshots were provided:private live verification remains unavailable.
+- ADR-054: Cache whole-file proof requires immutable manifest digest/entries, matching
+  artifact sizes and fresh trusted full inventory/session/worker/cache epoch. Coverage
+  is advisory recorded evidence, never scheduler eligibility. No real chunk map/hit/miss
+  source:NOT_INSTRUMENTED, never partial verified_bytes extrapolation or layer sums.
+- ADR-055: Parse only supported bounded summary/timing/epoch-log formats at explicitly
+  published owner/job-bound artifact paths, never storage_path from a DB. Final summaries
+  are not history; timestamp/attempt absent remains null. Reference epoch-log history
+  has epoch/order only, no invented timestamps or attempt joins. Synchronization and
+  throughput not recorded ->NOT_INSTRUMENTED. Checkpoint copy/commit !=trainer restore.
+- ADR-056: Scheduler diagnostics are opt-in in-memory/global snapshots without durable
+  job identity/timestamp. Do not reconstruct decisions from allocations, queue reasons
+  or rerunning selectors. Owner history/reasons NOT_INSTRUMENTED until safely persisted
+  job-bound records exist. Document future instrumentation; do not add it to main project.
+
+Phase9 verification follow-up2026-11-21: query temp_store explicitly MEMORY, giant numeric
+values rejected without overflow, source identity/duplicate/size contradictions fail closed,
+and zero-size object completeness requires verified presence. 211Python full regression,
+final41application,114frontend and77module build PASS. Source-format fixtures verify the
+implementation only; no authorized real snapshots/grants supplied, so private production
+verification NOT RUN/default closed. Original482hashes unchanged; monitoring SQLitev3 unchanged.
+No new application UI/report integration; preserve synthetic protocols and separate actual
+snapshot shapes rather than fabricate fields needed by old replay contracts. STOP after9.
+
+
+## Phase10 final hardening assignment — 2026-11-29 (Asia/Dhaka)
+
+- ADR-057: Explicit Phase10 authorizes final testing, bounded performance measurements,
+  security fixes and integration-readiness documentation, not original website changes,
+  real deployment or silently completing missing Phase6 UI. Test all original10 plus3
+  added top-level routes; label placeholder/backend-only/live-unverified readiness honestly.
+- ADR-058: Restrict accepted HTTP Host to localhost/loopback as well as bind; do not trust
+  arbitrary forwarded hosts/origins or relax frame-ancestors/CORS for a hypothetical embed.
+  Future proxy/base-path/identity integration remains a separate explicit assignment.
+- ADR-059: Avoid immediate write locks for observation-only monitoring GET transactions;
+  enforce query_only for read projections. Preserve existing schema/checksum contracts.
+  Skip live executor creation when all configured sources are before next_poll; preserve
+  per-source deadlines/backoff/history gaps. No increased polling or new collector.
+- ADR-060: Measure only independent owned processes, local sampler and source-format/
+  loopback fixtures; Pi overhead and private production auth remain NOT RUN unless actual
+  evidence is obtained without deployment. Bounded live120point history is volatile;
+  persistent experiment/alert/simulator history has no automatic pruning. Document safe
+  monitoring-only backup/restore and future retention rather than deleting records.
+
+- ADR-061 /2026-11-29: Measured24h demo NFS history is1.91MB uncompressed. Add negotiated
+  gzip only to successful bounded synthetic general/NFS history payloads >=64KiB;
+  never compress auth/private actual-record responses. Preserve decoded schema/reset gaps,
+  honor gzip;q=0, Vary:Accept-Encoding. Measure wire reduction, not fabricated Pi savings.
+  Raw Host validation supports bracketed IPv6 because installed trusted-host matching
+  splits IPv6 references; ignore forwarded host, keep localhost/loopback/configured bind.
+
+- ADR-062 /2026-11-29: Browser inspection of24h NFS charts found9212DOM nodes with
+  all six accessible tables mounted while collapsed. Mount table rows only on disclosure
+  expansion, preserving keyboard/data-table accessibility and full chart samples/gaps.
+  Verify before/after node counts and interaction tests; do not claim FPS from automation.
+
+- ADR-063 /2026-11-29: Consistent backup CLI accepts only recognized own monitoring
+  schema3under var, creates a new0600image, refuses overwrite/hardlinked/original sources;
+  backup includes persisted records only, never volatile history/source snapshots/keys.
+  Restore validation uses a new copy/path, preserving original monitor records/backups.
+
+Phase10 final verification2026-11-29:236Python+115frontend PASS,77module build PASS,
+all13browser routes and desktop/mobile/live-unavailable/hybrid checks PASS.25newhardening
+checks cover interrupted Phase6 backend but do not complete its UI.482original hashes
+unchanged;8new+32modified monitoring files vs session baseline (Phase9 dirty work preserved).
+Phase10 COMPLETE_VERIFIED for scoped hardening/review; no product-wide/full-hardware or
+integration approval. Pi overhead/private sources NOT RUN; STOP. No commit/push.
+
+
+## Explicit Phase6 completion assignment — 2026-11-29 (Asia/Dhaka)
+
+- ADR-064: User explicitly resumes whole Phase6 after final review. Complete /recovery
+  and /power as a shared functional recovery/power demo workspace; add /alerts for full
+  rule/evaluation/filter/ack/history/local-notification UI. Other placeholders unchanged.
+  Preserve all completed later phases and highest capabilities phase10; stop after Phase6.
+- ADR-065: Existing demo-admin/CSRF and SQLitev3 operations are reused, no migration or
+  real command/collector/integration. Simulation only in demo; live/hybrid render explicit
+  disabled controls without fetching simulated operations. Real electrical state unknown,
+  actual ESP32 unavailable; heartbeat/agent/demo power remain separate.
+- ADR-066: Backend supplies scenario/action catalogs. All alert observations remain server
+  deterministic on an explicit +10s clock, not frontend metrics or wall-time autoevaluation.
+  Alert notifications are a monitoring-local history/inbox only. No external delivery,
+  browser notification permissions, email/webhook or MQTT. Reuse request IDs for uncertain
+  action retry; configuration uses revisions and conflict feedback; role changes clear data.
+
+
+Resumed Phase6 verification2026-11-29:250Python+140frontend PASS (390total),83module
+build/typecheck PASS,14new backend cases/24new UI cases+new route. Real HTTP eval/ack/
+restart persistence and desktop/mobile browser workflows PASS; all6live/hybrid operation
+routes disabled, student boundary preserved. No schema/dependency/collector/real transport
+or original integration added. Highest phase10 retained; recovery_ui/alert_ui nowtrue.
+Phase6 COMPLETE_VERIFIED; earlier incomplete references historical. STOP after Phase6.

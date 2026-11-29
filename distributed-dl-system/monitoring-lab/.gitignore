@@ -10,3 +10,6 @@ frontend/coverage/
 *.tsbuildinfo
 # Keep the Phase7 import template despite the enclosing repository's CSV ignore.
 !/examples/experiment-template.csv
+
+# Operator-owned Phase9 profile; never commit owner/token mappings.
+config/application-sources.local.json

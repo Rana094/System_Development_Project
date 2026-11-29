@@ -405,3 +405,61 @@ Pi02/pi03 inspected Tailscale and alternate LAN requests failed/timed out, verif
 PENDING. No sidecar installed; all real Pi per-core/swap/uptime/NFS metrics PENDING.
 Local Linux16core/memory/uptime/NIC/root sampler run is local-validation-host evidence
 only, with thermal unavailable and empty NFS catalog. No real NFS I/O probe or job run.
+
+
+## Phase9 actual source inspection — 2026-11-21
+
+Verified by reading source files, not importing modules or opening original databases:
+
+| Source | Verified structure / limitation |
+|---|---|
+| controller/job_store.py | jobs owner/status/job_type/config/timestamps/retry/queue/checkpoint fields; job_attempts and job_ranks bind jobs/attempts/ranks/nodes. get_connection sets WAL; initializer alters/backfills schemas. Never call for monitoring. |
+| hybrid_storage/registry_schema.py | Immutable storage_artifacts, storage_manifests/canonical bytes, storage_manifest_entries, owned storage_datasets/version heads, dataset reader ACLs and storage_job_inputs bindings. |
+| hybrid_storage/dataset_manifests.py | Canonical schema1 dataset-manifest identity/version/owner, paths, whole-file SHA256 and sizes. No trusted chunk map. |
+| hybrid_storage/cache_registry_schema.py | Enrolled worker/auth principal, cache identity epoch, current full session inventory/sequence/freshness and whole-file VERIFIED entries. verified_bytes=size_bytes; other states have0. CACHE_REMOVED lacks object/cause for an eviction history. No lookup hit counters. |
+| controller/admin_storage_view.py | Read projection requires trusted fresh session/worker/epoch/full snapshot; advisory inventory is not scheduler eligibility. Current controller epoch must come from trusted publisher, not historical rows. |
+| hybrid_storage/checkpoint_schema.py | Optional hybrid_checkpoint_publications journal, owner/job/attempt/worker/kind/phase/global_step/completed/size/times and head revision; contains sensitive fences/metadata. COMMITTED != trainer restore. |
+| controller/recovery_metrics.py | Optional recovery_events job/type/node/event_time/details_json; arbitrary details may contain tokens/paths. Only safe headers projected. |
+| controller/recovery_view.py and dispatcher.py | Controller recovery/copy/checkpoint observations distinct from physical failure and confirmed training restore; legacy path/size alone gives no training series. |
+| controller/scheduler_metrics.py | Opt-in bounded context-local in-memory diagnostic decisions, counts, selected/candidate/filter/policy fields. No durable owner/job/timestamp history or historical reason API. Never rerun selector. |
+| controller/job_timing.py | Already-written schema1 results/system-timing.json with explicitly scoped seconds, final-attempt DDP max-rank duration; helpers themselves can write and are never imported. |
+| examples/classification_project,ddp_project,scheduling_project,checkpoint_project/train.py | Optional final summary.json fields; DDP additionally records rank/world_size/sample counts/loop duration. No guaranteed timestamped training history. |
+| training/reference/tiny_cnn_train.py | Exact Worker/Epoch/Loss/Acc log line can expose per-file rank epoch history; no sample timestamps/attempt identity. No raw logs exposed. |
+| controller/student_portal.py | Original cookie auth/owner checks are not independent monitoring authorization; some reads call ordering/report/cache helpers. Not reused. |
+
+Phase9 implements these projections only from operator-published coherent sealed images
+under monitoring-lab/var, in-memory query-only SQLite and owner-bound approved artifacts.
+No original DB/API/backup/migration/helper/pickle access. Ownership must exist before any
+private projection; unmapped/other owner denied, no application admin bypass or token reuse.
+Shared-reader datasets deferred conservatively. No actual private snapshot or verified
+owner grant was provided. Deployed schema/record availability, backup pipeline, controller
+epoch and actual owner authorization remain **unverified**, not inferred from source.
+See LIVE_APPLICATION_DATA for provisioned source profiles and future instrumentation.
+
+
+## Phase10 final review — 2026-11-29
+
+Monitoring source/tests confirm four original placeholders (/checkpoints,/recovery,
+/power,/settings), no alert page, backend-only Phase6 simulator/alerts.13top-level routes
+are now tested. Readiness is feature-specific, not blanket production integration.
+Original portal nav#navigation uses hash/data-page links in portal_static/index.html;
+portal.js calls original /api. Monitoring BrowserRouter/assets/API paths root-based;
+no existing sidebar link, prefix mount, iframe/SSO/proxy or shared original auth added.
+
+Phase10 changes only monitoring:Host/CSRF/token/sidecar exposure hardening, read transaction
+locks, due-only poll executor, negotiated synthetic-history gzip, lazy accessible chart
+tables, own-DB backup and local measurement utility. No migration/retention/live metric
+instrumentation. Source/fixture/browser verification is distinct from actual Pi/private
+production availability. See new integration/deployment/results/limitations docs.
+
+
+## Resumed Phase6 completion — 2026-11-29
+
+Explicit user assignment closes the Phase6 gap recorded in Phase10 review. Functional
+/recovery,/power and new /alerts now cover demo node/agent/ESP32/power distinctions,
+recovery/checkpoint/migration evidence, all8alert rules/configuration/evaluation/filters/
+ack/history and local notifications. Only /checkpoints,/settings remain placeholders.
+Original architecture/findings unchanged; no actual ESP32/power/live alert instrumentation
+added. Backend deterministic observations and monitoring SQLitev3 are reused unchanged;
+no original DB/service/source import, Pi call, deployment or integration. Later phases
+remain intact; old statements about missing Phase6 UI are historical.

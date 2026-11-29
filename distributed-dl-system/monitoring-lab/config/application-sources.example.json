@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "root": "var/application-sources",
+  "publication": "publication.json",
+  "max_age_seconds": 30,
+  "authorization": "operator-provisioned-owner-grants",
+  "grants": [
+    {
+      "owner": "REPLACE_WITH_VERIFIED_OWNER",
+      "token_env": "MONITORING_APPLICATION_OWNER_TOKEN",
+      "expires_at": "2030-01-01T00:00:00Z"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Roadmap — Phases 0 through 10
 
-Updated:2026-11-21, Asia/Dhaka. Phases0–5 COMPLETE_VERIFIED; Phase6 IN_PROGRESS; Phase7 COMPLETE_VERIFIED; Phase8 COMPLETE_VERIFIED (hardware checks separately PENDING); Phases9–10 NOT_STARTED.
+Updated:2026-11-29, Asia/Dhaka. Phases0–5 COMPLETE_VERIFIED; Phase6 COMPLETE_VERIFIED (resumed completion); Phase7 COMPLETE_VERIFIED; Phase8 COMPLETE_VERIFIED (hardware checks separately PENDING); Phase9 COMPLETE_VERIFIED (implementation/fixture acceptance); Phase10 COMPLETE_VERIFIED (scoped final hardening/review).
 This is a plan, not permission to start another phase. Stop after each authorized
 phase. Existing project remains read-only throughout; deployment/integration is
 outside scope even at Phase 10. Optional live verification needs explicit approved
@@ -153,22 +153,30 @@ checks and documentation acceptance. All482 original hashes and pre-existing Git
 preserved;14 new+18 modified files only inside monitoring-lab. See handovers/phase-05.md.
 STOP before Phase 6.
 
-## Phase 6 — Recovery & Power / Alerts & Notifications — IN_PROGRESS
+## Phase 6 — Recovery & Power / Alerts & Notifications — COMPLETE_VERIFIED
 
 Dependencies: Phase5; explicit user-assigned demo recovery/alert scope (ADR-037–040).
 Planned live cache/NFS observation work remains deferred, not authorized by this phase.
 
-- [ ] Recovery connectivity/agent/ESP32/power distinctions, events/attempts/checkpoints/migrations.
-- [ ] Clearly SIMULATED local actions, idempotency, CSRF/admin policy; hard-disabled live controls.
-- [ ] Eight alert types, configurable thresholds/duration/hysteresis, persistence and deduplication.
-- [ ] Active/resolved/acknowledged state, filters/history and local notifications.
-- [ ] Safe monitoring-only v1-to-v2 migration, baseline regression and source isolation.
-- [ ] Backend/UI/startup/browser checks and mandatory tracking/handover updates.
+- [x] Recovery connectivity/agent/ESP32/power distinctions, events/attempts/checkpoints/migrations.
+- [x] Clearly SIMULATED local actions, idempotency, CSRF/admin policy; hard-disabled live controls.
+- [x] Eight alert types, configurable thresholds/duration/hysteresis, persistence and deduplication.
+- [x] Active/resolved/acknowledged state, filters/history and local notifications.
+- [x] Safe monitoring-only v1-to-v2 migration, baseline regression and source isolation.
+- [x] Backend/UI/startup/browser checks and mandatory tracking/handover updates.
 
 Acceptance: no heartbeat implies electrical state; no real power/ESP32 command path.
 Warning/critical/offline/dedup/duration/hysteresis/ack/restart/config tests pass;
 simulator actions modify only own DB and live controls reject without any command/DB mutation.
-Demo works independently on8091; documentation/browser/regression pass. STOP before Phase7.
+Demo works independently on8091; documentation/browser/regression pass. STOP after this resumed Phase6 assignment; later phases already completed.
+
+
+Resumed completion2026-11-29: functional /recovery,/power and /alerts, eight-rule editor,
+scenario evaluator, filters,acknowledgment,local history and safe action retries.250Python+
+140frontend tests PASS,83module build PASS, desktop/mobile browser and all6live/hybrid
+route/control checks PASS. No migration/dependency/real transport; only monitor files.
+Original482hashes preserved. Full current evidence:handovers/phase-06.md. Earlier Phase7–10
+references to incomplete Phase6 are historical, superseded by this explicit assignment.
 
 ## Phase 7 — Experiments and Reports — COMPLETE_VERIFIED
 
@@ -217,27 +225,59 @@ health/resources/normalized adapter PASS. Pi02/Pi03 checked addresses failed; al
 sidecar/NFS verification PENDING, as allowed by user exception.23new+24modified files
 inside monitoring-lab;482original hashes/status preserved. STOP after Phase8.
 
-## Phase 9 — Hardening and regression acceptance — NOT_STARTED
+## Phase 9 — Live Application Data Adapters — COMPLETE_VERIFIED
 
-Dependencies: Phases 1–8.
+Dependencies: Phase1 independent foundation; Phase4/5 demo contracts and Phase8 mode boundaries.
+Explicit assignment supersedes the earlier generic hardening plan (ADR-051).
 
-- [ ] Test authentication, CSRF, owner scopes, errors, size/time/query bounds and source allowlists.
-- [ ] Test source outages, schema drift, restart, clock skew and missing optional telemetry.
-- [ ] Measure monitoring overhead and verify offline demo/default loopback behavior.
-- [ ] Perform browser accessibility/responsive checks and original-source isolation audit.
+- [x] Inspect original registry/datasets/job/summary/checkpoint/recovery/scheduler sources read-only.
+- [x] Implement bounded read-only snapshots, owner authorization and actual data APIs.
+- [x] Test unavailable/partial/missing/update/disconnection/stale/demo separation cases.
+- [x] Document unavailable instrumentation and operator provisioning; finish isolation audit.
+- [x] Update permanent documentation and Phase09 handover, record exact test outcomes.
 
-Acceptance: appropriate automated/build/browser checks pass; limitations and any
-unrun hardware checks recorded; external original files remain unchanged.
+Acceptance: supported actual-record projections work on representative source-format fixtures;
+private endpoints default closed; unavailable metrics use NOT_INSTRUMENTED; no original
+mutation, inferred scheduler history or fabricated live results. Actual private source
+verification requires authorized operator snapshots/grants; report unrun checks explicitly.
 
-## Phase 10 — Standalone release and integration readiness — NOT_STARTED
+Verification2026-11-21:211Python full regression PASS; final41application tests PASS
+following conservative cache validation refinement;114frontend PASS,77module build PASS,
+docs/diff audit PASS.482original hashes unchanged,12new+19modified monitoring files only.
+No authorized actual application grant/snapshot supplied:private verification NOT RUN,
+production endpoints default closed. This verifies implemented acceptance, not production
+auth/capture/deployment. No original schema/instrumentation/integration change. Phase6
+remains IN_PROGRESS; STOP after9. Full evidence:handovers/phase-09.md.
 
-Dependencies: Phase 9.
+## Phase 10 — Final hardening and integration readiness — COMPLETE_VERIFIED
 
-- [ ] Package/document the independent local demo and explicitly configured live usage.
-- [ ] Supply reproducible demonstration/acceptance instructions and final metric coverage.
-- [ ] Document proposed future proxy/auth/embedding interfaces and their unresolved gates.
-- [ ] Update current handoff and create permanent Phase 10 report.
+Dependencies:Phase9; explicit Phase10 assignment. No permission to integrate original website.
+Phase6 remains IN_PROGRESS; final review does not retroactively complete feature UI/hardware.
 
-Acceptance: standalone demonstration works without Pis; local launch stays on 8091;
-live data provenance/constraints are documented; no original website integration,
-database/service mutation, Pi deployment or automatic commit/push has occurred.
+- [x] Review all phase handovers/source and test original10plus3added monitoring routes.
+- [x] Verify standalone/offline demo, unavailable-node live, separate hybrid and API schemas.
+- [x] Exercise DB persistence/history/stale/failures/NFS resets/cache limits/job/alerts/exports.
+- [x] Inspect/measure CPU/RAM/DB/retention/polling/payloads/local sampler/chart responsiveness.
+- [x] Improve clear costs:read locks,due-only threads,synthetic history gzip,lazy chart tables.
+- [x] Verify auth/owner/CSRF/Host/collector-token/filesystem/no-command/disabled-power boundaries.
+- [x] Create INTEGRATION_GUIDE,DEPLOYMENT,TEST_RESULTS,LIMITATIONS with feature readiness table.
+- [x] Verify monitoring-only backup/reopen; document volatile history and future integration rollback.
+- [x] Update all permanent memory,Phase10 handover and source/status audit; STOP.
+
+Acceptance:all scoped final-testing gates in TEST_RESULTS pass, including truthful placeholder/
+permission states, not a claim every feature is complete. Performance limitations and unrun
+Pi/private/SSO/prefix/deployment checks explicit. Original source/state unchanged; no automatic
+commit/push/integration. Functional missing Phase6 UI is outside this final hardening assignment.
+
+Verification2026-11-29:236Python+115frontend PASS (351automated), build77modules PASS,
+all13browser routes/desktop/mobile/demo/live/hybrid checks PASS. Local measurements and
+backup CLI/restored read PASS;482original hashes unchanged,8new+32modified monitoring files
+relative to preexisting Phase9 dirty baseline. Integration remains future-only and disabled;
+Phase6 incomplete and hardware/private checks pending. Full evidence:handovers/phase-10.md.
+
+## Authorized checkpoint follow-up — 2026-11-29
+
+Earlier Phase6 gap statements above are historical; its resumed COMPLETE_VERIFIED entry
+and current HANDOFF take precedence. User authorized committing/pushing accumulated
+monitoring-only Phase9/10/6 work. No phase scope/status/API/database changes. Documentation
+suite3PASS in this Git-only session; previous full validation retained. No integration.

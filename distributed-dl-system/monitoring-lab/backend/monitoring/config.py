@@ -6,6 +6,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 from .live_config import LiveConfig,load_live
+from .application.config import ApplicationConfig,load_application
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -17,6 +18,7 @@ class Settings:
     port: int
     database: Path
     live: LiveConfig=field(default_factory=LiveConfig,repr=False)
+    application: ApplicationConfig=field(default_factory=ApplicationConfig,repr=False)
 
 
 def load_settings(overrides=None):
@@ -40,4 +42,11 @@ def load_settings(overrides=None):
         raise ValueError('MONITORING_DATABASE must stay inside monitoring-lab')
     if database.suffix not in ('.db', '.sqlite3'):
         raise ValueError('MONITORING_DATABASE must name a .db or .sqlite3 file')
-    return Settings(mode, bind, int(raw_port), database,load_live(values,PROJECT_ROOT,mode))
+    live=load_live(values,PROJECT_ROOT,mode)
+    application=load_application(values,PROJECT_ROOT,mode)
+    infrastructure={live.admin_token,live.student_token,*(node.sidecar_token for node in live.nodes)}-{''}
+    if any(grant.token in infrastructure for grant in application.grants):
+        raise ValueError('Application owner tokens must be separate from infrastructure tokens')
+    if application.enabled and database.is_relative_to(application.root):
+        raise ValueError('Monitoring database must be separate from published application sources')
+    return Settings(mode, bind, int(raw_port), database,live,application)

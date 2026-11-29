@@ -1,10 +1,10 @@
 # Proposed monitoring architecture
 
-Status:Phase8 implementation/tests COMPLETE_VERIFIED (2026-11-21, Asia/Dhaka).
-Phases0–5/7 complete; Phase6 remains IN_PROGRESS. Phases9–10 NOT_STARTED.
-Actual pi01 agent pipeline verified; Pi02/Pi03 and all Pi sidecar/NFS checks PENDING.
-Older sections describe historical phase boundaries; Phase8 appendix is current for
-live sources/auth/modes. No Pi deployment or original website/service/DB integration.
+Status:Phase10 COMPLETE_VERIFIED (scoped hardening/review acceptance) (2026-11-29, Asia/Dhaka); Phases0–5/7/8/9 verified for their
+scoped acceptance. Resumed Phase6 is COMPLETE_VERIFIED; only /checkpoints and /settings remain placeholders.
+Actual Pi/private application checks remain limited as recorded in LIMITATIONS/TEST_RESULTS.
+Dated older sections are historical proposals; latest Phase8/9/10 sections are authoritative.
+No original website/service/DB integration or Pi deployment.
 
 ## Phase 2 demo dashboard implementation
 
@@ -396,3 +396,83 @@ Per-mount NFS counters/epochs and monotonic deltas preserve previous v1 semantic
 new wire/API namespace documents actual capture. Server roles discovered from metadata
 only. No NIC traffic called NFS throughput, no bind/shared-superblock totals. Full behavior,
 source limits and manual installation in LIVE_MONITORING.md. Phase6 remains incomplete.
+
+
+## Phase9 live application adapter boundary — 2026-11-21
+
+Explicit assignment replaces generic hardening (ADR-051–056). New application/config.py
+loads operator-only settings; sources.py validates a bounded atomic publication and
+hash-bound sealed local SQLite bytes. Query-only in-memory deserialization never opens
+an original or snapshot DB path through SQLite; temp_store MEMORY avoids query temp files.
+Only whitelisted ordinary tables/SELECT/functions are allowed; no original module imports.
+cache.py validates immutable manifest/SQL/object/session/worker/epoch whole-file proof;
+jobs.py projects exact-owner status/attempt/rank/checkpoint/recovery records; artifacts.py
+parses whitelisted owner/job-bound JSON/final summaries/timing or strict per-file epoch logs.
+application_api.py supplies GET-only /live/application; app factory remains source-inert.
+
+Actual projection shapes deliberately differ from the older fully synthetic analytics
+contracts: source schemas lack many mandatory demo fields. They use a separate namespace
+and availability statuses, preserving old CacheRegistryAdapter/JobMonitoringAdapter/
+SchedulerDecisionAdapter protocols and demo outputs unchanged. No fabricated conversion
+into mandatory replay histories/reasons. JobApplicationAdapter and DatasetCacheAdapter
+are actual-record snapshot readers; scheduler projection explicitly reports no recorded
+history. No new application UI/collectors/report integration or monitoring schema migration.
+
+Separate owner grants are explicit trusted-operator authorization, expiring on every
+request; infrastructure admin/student roles cannot cross into private data. No owner
+mapping from query/identity/demo cookie or automatic live profile. Default disabled if
+real auth unavailable. Tokens not returned/logged; profile/grants excluded from repr.
+Exact owner filters precede every child/artifact read; cross-owner job/dataset404.
+Raw config/errors/paths/details_json/lease tokens/predictions/pickle and global scheduler
+traces withheld. Shared-reader ACLs not integrated; owner-only is conservative.
+
+Every GET sees a newly read publication; no polling/background source thread or source
+writes. Snapshot capture freshness and recorded job timestamps/worker inventory freshness
+are separate. Stale rows withheld; metadata explicit. Cache disconnection invalidates
+coverage without rewriting job status or proving power. Summary != history; checkpoint
+commit != restore; per-rank final-loop throughput != global aligned rate. No FS-Cache/NFS
+layer sums. All actual source verification without provided authorized data remains NOT RUN.
+
+
+## Phase10 final hardening and readiness — 2026-11-29
+
+No new original integration or feature UI. Raw Host restricted to localhost/loopback/
+configured bind; forwarded host ignored, IPv6 parsing explicit. Non-ASCII CSRF rejects403,
+bearers require visible ASCII; optional sidecar CLI wildcard/multicast binds rejected.
+Observation GET transactions use deferred BEGIN/query_only, mutations retain BEGIN IMMEDIATE;
+existing monitoring schema3/checksums unchanged. Poller skips executor creation when no
+source is due, preserving per-source backoff/interval/history semantics.
+
+Bounded synthetic history supports negotiated gzip >=64KiB, with Vary/quality negotiation;
+private/auth/actual snapshot responses untouched. Collapsed chart tables lazy-render rows
+on disclosure while preserving samples/gaps/native keyboard/tooltips/accessibility.
+No persistent live history, downsampling or automatic retention added. New backup helper
+creates a fresh0600 recognized monitoring-only DB snapshot; no original source export,
+restore/overwrite/pruning. Measurement script owns only loopback fixture processes/DBs
+and local sampler. Pi overhead and private production verification NOT RUN.
+
+Read INTEGRATION_GUIDE, DEPLOYMENT, TEST_RESULTS and LIMITATIONS. Prefix mount, sidebar,
+frame ancestors, SSO/owner grants, TLS/proxy and host-side flag are future integration
+work, not installed behavior. integration_enabled/alert_ui/recovery_ui/persistent_live_history
+capabilities false. Phase10 acceptance does not complete missing Phase6 UI.
+
+
+## Resumed Phase6 completion — 2026-11-29
+
+The explicit new assignment completes the interrupted phase after Phase10. React operations/
+contains RecoveryPage shared by /recovery and /power, AlertsPage at new /alerts, RuleEditor,
+typed contracts, request/mutation hooks and scoped responsive CSS. Existing hooks/session/
+feedback/UI shell reused; no new dependency. Demo student cannot read global operations;
+role switch remounts/aborts data. Mode guards render disabled live/hybrid controls and make
+no simulated operations calls there. Actual electrical power/ESP32 remain unavailable.
+
+Backend existing operations APIs now add server-owned scenario/action catalogs, clock,
+entities, limits/counts; no endpoint/migration/schema change. All writes remain CSRF/admin
+protected, demo-only, monitoring SQLitev3. Scenario evaluation explicitly advances +10s
+per step; no wall-time/background/live evaluator. Local notification history is not external
+message delivery. Rule revision conflict/reload and idempotent recovery request retries
+preserve state semantics. All source data simulated; no original jobs/services/Pis changed.
+
+Current complete Phase6 evidence supersedes earlier incomplete-phase statements. Capabilities
+highest phase remains10, recovery_ui/alert_ui nowtrue (includes safe disabled-mode views),
+live_power_controls/power_control stillfalse. Two unrelated placeholders remain unchanged.

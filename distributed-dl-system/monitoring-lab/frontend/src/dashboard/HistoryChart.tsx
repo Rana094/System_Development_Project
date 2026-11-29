@@ -21,6 +21,7 @@ export function chartMaximum(series: History[], unit: string): number {
 }
 
 export function HistoryChart({title, series, labels}: {title: string; series: History[]; labels: string[]}) {
+  const [tableOpen,setTableOpen]=useState(false);
   const [point, setPoint] = useState<number | null>(null);
   const unit = series[0]?.items[0]?.unit || 'percent';
   const maximum = chartMaximum(series, unit);
@@ -42,8 +43,8 @@ export function HistoryChart({title, series, labels}: {title: string; series: Hi
       <text x="612" y="182" textAnchor="end">{new Date(series[0].to).toISOString().slice(11,16)} UTC</text>
     </svg><div className="chart-tooltip" role="status">{selected ? <>{selected.sample_at} · {series.map((history, index) => `${labels[index]} ${formatValue(history.items[point!]?.value, unit)}`).join(' · ')} · simulated</> : 'Hover a point or use the sample slider to inspect values and units.'}</div>
       <input className="chart-slider" type="range" aria-label={`Inspect ${title} sample`} min="0" max={items.length-1} value={point ?? items.length-1} onChange={event => setPoint(Number(event.target.value))} />
-      <details className="chart-table"><summary>View accessible data table</summary><div className="table-wrap"><table><thead><tr><th>Time (UTC)</th>{labels.map(label => <th key={label}>{label} ({displayUnit(unit)})</th>)}</tr></thead><tbody>
+      <details className="chart-table" onToggle={event=>setTableOpen(event.currentTarget.open)}><summary>View accessible data table</summary>{tableOpen && <div className="table-wrap"><table><thead><tr><th>Time (UTC)</th>{labels.map(label => <th key={label}>{label} ({displayUnit(unit)})</th>)}</tr></thead><tbody>
         {items.map((item, index) => <tr key={item.sample_at}><td>{item.sample_at}</td>{series.map(history => <td key={history.name}>{formatValue(history.items[index]?.value, unit)}</td>)}</tr>)}
-      </tbody></table></div></details></> : <p className="empty-data">No historical observations in this range.</p>}
+      </tbody></table></div>}</details></> : <p className="empty-data">No historical observations in this range.</p>}
   </section>;
 }

@@ -80,7 +80,7 @@ class FoundationTests(unittest.TestCase):
 
     def test_capabilities_are_honest_and_public(self):
         result = self.client.get('/api/monitoring/v1/capabilities').json
-        self.assertEqual(result['data']['phase'], 8)
+        self.assertEqual(result['data']['phase'], 10)
         features = result['data']['features']
         self.assertTrue(features['page_shell'])
         for key in ('authentication', 'metrics', 'history', 'demo_dashboards', 'nfs_dashboard', 'cache_explorer', 'job_analytics', 'scheduler_decisions'):

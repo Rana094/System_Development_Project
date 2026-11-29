@@ -31,7 +31,7 @@ class SnapshotCache:
 
 
 def make_server(bind,port,token,cache):
-    if not 32<=len(token)<=256 or not token.isascii() or any(c.isspace() for c in token):raise ValueError('Use a private32–256character ASCII token')
+    if not 32<=len(token)<=256 or not token.isascii() or any(not 33<=ord(c)<=126 for c in token):raise ValueError('Use a private32–256character ASCII token')
     class Handler(BaseHTTPRequestHandler):
         protocol_version='HTTP/1.0'
         def setup(self):super().setup();self.connection.settimeout(3)
@@ -69,8 +69,10 @@ def main():
     parser.add_argument('--interval',type=float,default=10);parser.add_argument('--token-file',type=Path);parser.add_argument('--once',action='store_true')
     args=parser.parse_args()
     if not 5<=args.interval<=60 or not 1<=args.port<=65535:parser.error('Interval5–60seconds; port1–65535')
-    try:ipaddress.ip_address(args.bind)
-    except ValueError:parser.error('Bind must be a literal IP address')
+    try:
+        address=ipaddress.ip_address(args.bind)
+        if address.is_unspecified or address.is_multicast:raise ValueError
+    except ValueError:parser.error('Bind must be an explicit unicast IP address; wildcard exposure is disabled')
     sampler=LinuxSampler(args.node_id)
     if args.once:print(json.dumps(sampler.sample(),allow_nan=False));return
     if args.token_file is None:parser.error('--token-file required to serve')

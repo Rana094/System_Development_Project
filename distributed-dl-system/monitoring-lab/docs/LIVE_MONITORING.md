@@ -34,8 +34,8 @@ Live admin/student tokens are independent monitoring grants. Demo identity/cooki
 original website session never authorizes actual data. Token stays in page memory,
 never localStorage/sessionStorage/cookie/URL. Clear/reload removes it. Student token
 gets fresh aggregate capacity only; node/core/NIC/mount/collector/history details admin.
-No original account/owner mapping or real job/cache/recovery adapter is implemented.
-All power controls disabled in live/hybrid. Phase6 simulator remains demo-only/incomplete.
+Original account/session mapping remains absent. Phase9 provides separately authorized owner-only application snapshot APIs; infrastructure tokens never authorize them. See LIVE_APPLICATION_DATA.
+All power controls disabled in live/hybrid. Phase6 simulator is now complete for demo use; live/hybrid operations controls remain disabled.
 
 ## Run on the laptop (operator actions)
 
@@ -196,3 +196,13 @@ References for semantics, not a claim of deployed support:
 [Linux NFS byte counter definitions](https://raw.githubusercontent.com/torvalds/linux/master/include/linux/nfs_iostat.h),
 [Linux completed RPC accounting](https://raw.githubusercontent.com/torvalds/linux/master/net/sunrpc/stats.c),
 [nfs-utils mountstats reference](https://raw.githubusercontent.com/linux-nfs/nfs-utils/master/tools/mountstats/mountstats.py).
+
+
+## Phase10 hardening follow-up — 2026-11-29
+
+Main Host allowlist ignores forwarded host; tokens now visible ASCII only. Sidecar CLI
+refuses wildcard/multicast binding; default remains localhost and explicit unicast address
+is an operator-only deployment choice. No sidecar installation performed. Poll runtime
+skips executor creation when all sources await next_poll; intervals/backoff unchanged.
+Local-only performance/loopback failure evidence in TEST_RESULTS is not Pi overhead.
+See DEPLOYMENT/INTEGRATION_GUIDE before any separately authorized network exposure.

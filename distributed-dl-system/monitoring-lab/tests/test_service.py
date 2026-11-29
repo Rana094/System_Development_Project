@@ -54,7 +54,7 @@ class ServiceTests(unittest.TestCase):
         status, data = self.read('/api/monitoring/v1/health')
         self.assertEqual(status, 200)
         self.assertEqual(json.loads(data)['mode'], 'demo')  # start_demo overrides live environment.
-        for path in ['/', '/nodes', '/jobs', '/scheduler', '/checkpoints', '/recovery', '/cache', '/nfs', '/power', '/settings', '/experiments', '/reports']:
+        for path in ['/', '/nodes', '/jobs', '/scheduler', '/checkpoints', '/recovery', '/cache', '/nfs', '/power', '/settings', '/experiments', '/reports', '/alerts']:
             status, html = self.read(path)
             self.assertEqual(status, 200)
             self.assertIn(b'<div id="root"></div>', html)
@@ -74,6 +74,7 @@ class ServiceTests(unittest.TestCase):
                                        headers={'Content-Type': 'application/json', 'X-CSRF-Token': csrf})
         with self.opener.open(login, timeout=3) as response:
             self.assertEqual(response.status, 200)
+            csrf = json.load(response)['data']['csrf']
         status, data = self.read('/api/monitoring/v1/admin/nfs?scenario=unavailable_mount&worker_id=pi03')
         nfs = json.loads(data)['data']
         self.assertEqual((status, nfs['summary']['unavailable']), (200, 1))
@@ -107,6 +108,17 @@ class ServiceTests(unittest.TestCase):
             status, data = self.read('/api/monitoring/v1/reports/' + kind + '/export?format=csv')
             self.assertEqual(status, 200)
             self.assertIn(b'SIMULATED', data)
+        # Completed Phase6: real HTTP evaluation/ack/persistence; no hardware source.
+        status, data = self.read('/api/monitoring/v1/admin/alerts/rules')
+        self.assertEqual(len(json.loads(data)['data']['items']), 8)
+        evaluation = urllib.request.Request('http://127.0.0.1:' + self.env['MONITORING_PORT'] + '/api/monitoring/v1/admin/alerts/demo-evaluate',
+            data=json.dumps({'scenario':'critical','steps':3}).encode(), headers={'Content-Type':'application/json','X-CSRF-Token':csrf})
+        with self.opener.open(evaluation,timeout=3) as response:self.assertEqual(json.load(response)['data']['origin'],'simulated')
+        status, data = self.read('/api/monitoring/v1/admin/alerts?status=active&rule_id=cpu')
+        phase6_alert_id=json.loads(data)['data']['items'][0]['id']
+        acknowledgment=urllib.request.Request('http://127.0.0.1:' + self.env['MONITORING_PORT'] + f'/api/monitoring/v1/admin/alerts/{phase6_alert_id}/acknowledge',
+            data=b'{}',headers={'Content-Type':'application/json','X-CSRF-Token':csrf})
+        with self.opener.open(acknowledgment,timeout=3) as response:self.assertEqual(json.load(response)['data']['result'],'acknowledged')
         repeated = self.command('start_demo.sh', '--no-build')
         self.assertEqual(repeated.returncode, 0)
         self.assertIn('already running', repeated.stdout)
@@ -119,6 +131,8 @@ class ServiceTests(unittest.TestCase):
         restarted = self.command('start_demo.sh', '--no-build')
         self.assertEqual(restarted.returncode, 0, restarted.stdout + restarted.stderr)
         self.assertEqual(self.read('/api/monitoring/v1/health')[0], 200)
+        status, data = self.read('/api/monitoring/v1/admin/alerts?acknowledgment=acknowledged')
+        self.assertTrue(any(row['id']==phase6_alert_id for row in json.loads(data)['data']['items']))
 
     def test_configured_port(self):
         with socket.socket() as probe:

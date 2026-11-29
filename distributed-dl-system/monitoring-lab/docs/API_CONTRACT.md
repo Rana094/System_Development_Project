@@ -1,12 +1,12 @@
-# Proposed monitoring API contract — v1
+# Monitoring API contract — v1
 
-Updated2026-11-21 (Asia/Dhaka). **Phase8 adds separate actual /live node/NFS APIs
-and independent bearer roles. Existing dashboards/experiments/reports remain synthetic
-or user-reported; they are not actual adapters. Phase6 remains incomplete. Current
-Phase8 appendix supersedes earlier future live proposals; original APIs unchanged.**
+Updated2026-11-29 (Asia/Dhaka). **Phase10 hardens existing APIs; no integration installed. Phase9 adds owner-only /live/application snapshot adapters; default closed.
+Phase8 node/NFS APIs and independent bearer roles remain separate. Existing dashboards/experiments/reports remain synthetic
+or user-reported; they are not actual adapters. Resumed Phase6 is now complete for demo recovery/alerts. Current
+Phase9/8 appendices supersede earlier future live proposals; original APIs unchanged.**
 Origin: `http://127.0.0.1:8091`; prefix: `/api/monitoring/v1`.
 This is the monitoring API, distinct from original portal/worker APIs documented
-in PROJECT_CONTEXT. JSON is UTF-8; timestamps are UTC RFC3339 with `Z`.
+in PROJECT_CONTEXT. JSON is UTF-8; envelope timestamps are UTC RFC3339 with `Z`; application record times use explicitly named UTC Unix seconds.
 
 ## Response envelopes
 
@@ -14,14 +14,17 @@ Implemented health/capability shapes under the existing envelope:
 
 - `/health`: `data={status:"ok",service:"monitoring-lab"}`. This is service
   liveness only, not database readiness, worker health or cluster availability.
-- `/capabilities`: `data={mode:"demo"|"live",phase:5,features:{health:true,
-  capabilities:true,page_shell:true,authentication:demo,metrics:demo,history:demo,
-  demo_dashboards:demo,nfs_dashboard:demo,cache_explorer:demo,job_analytics:demo,scheduler_decisions:demo,collectors:false,live_sources:false,power_control:false}}`.
-- Here `demo` means true only in MONITORING_MODE=demo. Authentication refers only
-  to synthetic identity sessions, not live accounts. Both health/capabilities are
-  public and do not issue a session cookie. `meta` has partial=false,
-  next_cursor=null, warnings=[]. Request IDs are generated 32-character hex strings
-  and also returned as X-Request-ID. Responses use no-store/nosniff/CSP headers.
+- `/capabilities`: data has mode demo|live|hybrid, phase10 and additive feature flags.
+  Demo replay flags are enabled in demo/hybrid; recovery actions/alert evaluator remain
+  demo-only. live_monitoring/application_adapters describe supported API surfaces;
+  collectors/live_sources mean explicitly configured Phase8 node sources, not readiness.
+  application_sources_configured is configuration only, not authorization/source health.
+  alert_ui/recovery_ui are true; persistent_live_history/integration_enabled remain false. authentication
+  describes synthetic session availability; real bearer policies remain independent.
+- Health/capabilities are public, no session cookie; meta.partial=false,next_cursor=null,
+  warnings=[]. Request IDs generated32hex and X-Request-ID. No-store/nosniff/CSP headers.
+  Dated phase sections below retain historical contracts; Phase10/9/8 appendices govern
+  current additions and mode/authorization boundaries.
 - Implemented errors: NOT_FOUND/404, METHOD_NOT_ALLOWED/405 (preserves Allow),
   BAD_REQUEST/400, PAYLOAD_TOO_LARGE/413, INTERNAL_ERROR/500 and
   FRONTEND_UNAVAILABLE/503 when compiled SPA assets are missing. Generic error
@@ -872,3 +875,201 @@ max3node tasks with separate-source backoff<=60s. Future/old/backwards source ca
 fail with clock-quality error. Repeated capture never renews sampled freshness.
 Config addresses/secrets never come from request body/query. Details and installation:
 [LIVE_MONITORING](LIVE_MONITORING.md). Actual Pi/NFS verification matrix is in STATUS.
+
+## Current Phase9 application contract — 2026-11-21
+
+This is a new, separately namespaced **actual operator-snapshot** projection, not a
+change to synthetic Phase4/5 adapter protocols or replay APIs. Default localhost8091,
+API version1/envelope/headers unchanged. Capabilities phase=9 adds
+features.application_adapters=true and application_sources_configured (boolean configuration
+only, not readiness). collect/live_sources flags retain Phase8 network-collector meaning.
+Frontend accepts phase9 capabilities; no new application UI or actual report export.
+
+Prefix `/api/monitoring/v1/live/application`. GET/HEAD/OPTIONS only; other methods405.
+Before source I/O: demo or disabled profile503 APPLICATION_AUTH_UNAVAILABLE; missing,
+invalid or expired separate owner grant401 APPLICATION_AUTH_REQUIRED. Phase8 infrastructure
+admin/student, demo sessions and original cookies cannot authorize. Profile load rejects
+configured infrastructure token reuse. No global application admin. Every query is exact
+owner, including child/artifact reads. Dataset shared-reader ACL integration deferred;
+only owned datasets. Cross-owner/unmapped/absent job/dataset404 NOT_FOUND. Owner/path/
+URL/SQL parameters not accepted. Invalid/duplicate/unknown query arguments400 BAD_REQUEST.
+
+| GET suffix | Allowed query | data fields |
+|---|---|---|
+| /session | none | owner (authorized caller only), permissions owned_datasets/owned_jobs, global_admin=false |
+| /sources | none | items registry/jobs, generation, snapshot availability/age; no paths, credentials or other-owner counts |
+| /datasets | none | status, source, owner_scope, items, hit_counts/miss_counts/hit_ratio availability objects |
+| /datasets/{id} | none | Same bounded collection shape with one owned dataset (or stale empty);404 if fresh source has no owned match |
+| /jobs | status (one bounded exact recorded status) | status, source, owner_scope, items, truncated; max200 |
+| /jobs/{id} | none | status,source,job,attempts,ranks,queue_reason/availability (recorded text only, not scheduler explanation) |
+| /jobs/{id}/training | none | status,source,job,training summaries/timings/history/issues/synchronization availability |
+| /jobs/{id}/checkpoints | none | status,source,job,checkpoints status/items/truncated |
+| /jobs/{id}/recovery | none | status,source,job,events status/items/truncated |
+| /jobs/{id}/scheduler | none | status,source,job,decisions/reasons/synchronization_seconds all NOT_INSTRUMENTED |
+
+All data includes origin=actual, observation=operator_snapshot and authorization_scope=
+exact_owner. These identify an authorized actual-record source, not successful production
+verification; automated fixtures exercise the same wire contract only within tests.
+No source failure or hybrid mode substitutes simulated values. Existing demo cache/jobs/
+reports stay on their old namespace with simulated origin/watermarks. Only the configured
+fixed profile/publication reads are permitted; app factory does not read published data.
+
+Source object: id registry|jobs, generation (opaque<=80), captured_at UTC Unix seconds,
+age_seconds, status AVAILABLE|STALE, origin actual, observation operator_snapshot.
+Application timestamps (job/event/capture/checkpoint fields) are numeric UTC Unix seconds;
+only the common generated_at envelope is RFC3339. Source capture is not the job update,
+trainer sample or worker heartbeat time. Defaults max_age_seconds30 (5–300 configurable).
+
+Missing/corrupt/hash-changed/incoherent/schema/ownership-unavailable sources503
+APPLICATION_SOURCE_UNAVAILABLE, sanitized static reason code only. /sources reports
+per-source UNAVAILABLE independently. Valid stale list sources return200 status=STALE,
+items=[] and stale metadata; stale job detail503. No stale private rows served. A registry
+fresh capture can contain an expired/disconnected worker; its coverage stays null.
+
+Dataset item: id,version,layer=application_cache,origin,source,status,manifest_sha256
+when verified, required_bytes (unique content, not logical path sum), unique_files,
+files (owned logical paths/digests/sizes), workers and unavailable chunk_coverage/
+eviction_history. Malformed/incomplete manifest/object binding => PARTIAL_RECORD,
+required_bytes=null, workers=[], never guessed coverage. Max50datasets;10kentries.
+Worker row: worker_id,inventory_status,cached_bytes,required_bytes,coverage_percent,
+complete,files. Fresh full trusted whole-file proof only; known uncached0 distinct from
+STALE_OR_UNTRUSTED/NOT_REPORTED/REGISTRY_UNAVAILABLE/INVALID_INVENTORY null. Zero byte
+objects still require VERIFIED presence for complete=true. Coverage ratio null if total0.
+No controller_epoch publication proof means unknown coverage. Chunk map and cache lookup
+hit/miss counts are NOT_INSTRUMENTED; no partial-byte extrapolation, FS-Cache/NFS sum,
+cache eviction cause, scheduler eligibility or network savings inferred.
+
+Job projection whitelists job_id/status/job_type/node_id and recorded timestamps/retries/
+return_code/checkpoint_size_bytes, record_status and missing_fields. No job_config,
+storage/checkpoint paths, user error text, IPs, fencing/lease credentials or other owners.
+Queue reason (when recorded) is a queue annotation, never a decision trace. Recorded
+status does not imply current worker connectivity. Child tables absent=>NOT_INSTRUMENTED,
+empty existing table=>AVAILABLE items=[]; max200 with truncated flag. Missing nullable
+scalar fields remain null; missing schema fields listed, no default zeros/attempts.
+
+Training summary: profile,rank,world_size,attempt=null,captured_at,
+scope=published_final_summary,final_loss,final_mse,training_steps,accuracy_percent,
+loop_seconds,program_seconds,samples_per_second. Metric objects use:
+
+```json
+{"value":null,"unit":"seconds","status":"NOT_INSTRUMENTED","reason":"No synchronization latency instrumentation."}
+```
+
+Available scalar metric status AVAILABLE; present invalid value INVALID_RECORD; missing
+null NOT_INSTRUMENTED. Accuracy supported examples fraction→percent. Checkpoint example
+MSE remains squared_error, not generic final loss. DDP samples/s only when explicitly
+recorded per-rank samples and positive final-loop seconds; method derived, scope
+published_rank_final_loop and formula included. No global reduction/synchronization
+latency inferred. Timing reports copy supported schema1 seconds fields only; original
+report builders never invoked. No summary manufactured into history.
+
+History status AVAILABLE only for supported published single-file rank epoch samples;
+series separated per artifact/rank, points epoch,total_epochs,loss,accuracy_percent,
+sampled_at=null,global_step=null, attempt=null. timestamp_status/attempt_status both
+NOT_INSTRUMENTED; no files or attempts joined, resets/mixed ranks reject. Max1000points.
+Missing/incompatible/stale/hash-failed artifact becomes an issue with index/status/reason
+(no path), training status PARTIAL_RECORD. Max16artifacts/job,1MiB each; no raw logs or
+predictions/config returned. /training confirms owned job before filtering/opening artifacts.
+
+Checkpoint journal items: publication_id,retry_count,attempt_id,worker_id,kind,size_bytes,
+phase,global_step,completed,created_at,updated_at,recorded_committed,trainer_restored=null.
+Recorded COMMITTED is publication only; no checkpoint payload/head repair/pickle read.
+Legacy path/size fields alone do not fabricate committed records. Recovery items safe
+id,kind,worker_id,observed_at,origin only; details_json excluded even for the owner.
+No electrical power/fault/resume confirmation inferred from labels or checkpoint copy.
+Scheduler unavailable because inspected diagnostics lack durable owner/job/time identity;
+allocations/queue annotations never become reconstructed reasons.
+
+Full operator publication/profile schemas, limits, supported artifact profiles, coherence
+and future instrumentation are in [LIVE_APPLICATION_DATA](LIVE_APPLICATION_DATA.md).
+No original files/schemas/auth/instrumentation/integration modified; monitoring SQLitev3
+unchanged. Authorized private real-data verification NOT RUN (no sources/grants supplied).
+
+
+## Current Phase10 hardening — 2026-11-29
+
+Additive v1 capabilities.phase=10; features.alert_ui,recovery_ui,persistent_live_history,
+integration_enabled=false. Existing implemented backend flags remain independent of page
+readiness; full feature table in LIMITATIONS. No new endpoint or original API changed.
+
+Raw HTTP Host must be localhost/127.0.0.1/::1 or configured loopback bind (optional valid
+port). Reject userinfo/path/query/fragment/public/malformed host400 BAD_REQUEST, same
+JSON envelope; do not trust X-Forwarded-Host. Non-ASCII CSRF now403rather than500;
+private bearer config requires32–256visible ASCII characters. Hidden dot/source paths
+404. CSP frame-ancestors none/no wildcard credentialed CORS unchanged. Sidecar CLI
+requires explicit unicast bind, wildcard/multicast refused before any sample/listener.
+
+Observation-only GETs of recovery/alerts/experiments/reports/exports now use query_only
+transactions without a RESERVED write lock; no projection/schema/mutation contract change.
+Live runtime skips thread executor if all sources before next_poll; same3node concurrency,
+interval/deadline/backoff/history gaps. No API read starts source polling.
+
+Successful bounded synthetic /metrics/history and /admin/nfs/history payloads >=64KiB
+may return Content-Encoding:gzip when accepted. Vary:Accept-Encoding, gzip;q=0 honored;
+decoded envelope/units/quality/lineage/reset gaps unchanged. Browsers decode transparently;
+non-browser clients must honor Content-Encoding. Auth/private/actual snapshot responses
+not compressed. Chart tables mount only when expanded, complete accessible data retained.
+No API prefix routing/feature-flag switch/auth bridge/iframe/actual report added.
+
+
+## Resumed Phase6 complete contract — 2026-11-29
+
+This explicitly supersedes the historical partial Phase6 appendix and Phase10 false UI flags.
+No API version or endpoint/schema change. Capabilities highest phase stays10;
+features.recovery_ui/alert_ui=true, demo_recovery_actions/alerts true only in demo;
+power_control/live_power_controls=false in every mode. UI availability never grants real
+control permission. /recovery and /power share the functional demo workspace; /alerts new.
+
+All operations routes require demo-admin; demo student403, anonymous401, live/hybrid read/
+alert mutations503 before DB, recovery actions403 before auth/DB. All writes require CSRF,
+unknown/duplicate query400, invalid body/scenario/fields400. No actual source or token can
+turn these routes into a power transport. Responses preserve v1/origin=simulated/schema1.
+Live/hybrid UI displays disabled controls and no simulated data fetch or substitution.
+
+GET /admin/recovery adds controls.actions=[simulate_power_on,simulate_power_off,
+simulate_recovery], limits={events:100,attempts:50}, counts={events,attempts}. Counts cover
+persisted monitoring-local rows; events/migrations/attempts are bounded latest projections.
+Clock={simulated_at:UTC Unix seconds|null,steps:int}. Seed observed_at=0 means no timestamp
+observed, not fresh heartbeat. Node connectivity,agent_health,demo esp32_status,simulated
+power and electrical state unknown remain separate. Actual ESP32 uninstrumented.
+
+POST /admin/recovery/demo-actions exact body node_id,action,request_id,expected_mode=demo.
+Allowlisted request ID8–80characters idempotent across restart; same ID/different action
+409 CONFLICT. No real command sent; response external_command_sent=false and electrical
+unknown. Power action changes only its simulated power card, not heartbeat/connectivity.
+Recovery records selected/copied/restored/migrated separately, monitoring-only fake job.
+Frontend uncertain recovery retries preserve same request ID; clearing retry is not undo.
+
+GET /admin/alerts/rules adds scenarios (server catalog), step_seconds=10,max_steps=31,
+entities=[pi01,pi02,pi03,pi03-inputs,collector-demo],clock. Eight existing rules unchanged.
+Scenarios baseline,healthy,warning,critical,worker_offline,nfs_unavailable,collector_failure,
+cache_warning,missing,stale. POST /admin/alerts/demo-evaluate exact scenario,steps1–31,
+advances only explicit simulation time. Repeating an evaluation intentionally advances
+another window; an uncertain result requires refresh before deciding to evaluate again.
+There is no automatic evaluator or live alert collection.
+
+Rules edit complete revision,warning,critical,hysteresis,duration_seconds,resolve_seconds,
+enabled. Numeric0<warning<critical<=100 (temperature<=120), hysteresis>=0 below warning
+and threshold gap, durations0–3600integerseconds, revisionpositiveint/enabledboolean.
+Boolean warning/critical/hysteresis fixed1/1/0; durations/enabled configurable. Optimistic
+409 rule conflict; reload current revision before saving. Change explicitly resolves prior
+instances as configuration_changed/configuration_superseded, not condition health recovery.
+
+GET /admin/alerts optional status active|resolved,severity warning|critical,rule_id known,
+entity_id known,acknowledgment acknowledged|unacknowledged,limit1–200(default100).
+Counts active/resolved/unacknowledged global admin scope; filtered_count before limit.
+Items contain rule/source/entity/units/severity/status,quality of last simulation sample,
+values/timestamps/ack fields. Missing latest value null, stale/missing quality distinct;
+resolved quality historical. Pending transitions show valid-duration progress, not timers.
+
+GET /admin/alerts/history optional alert_id,kind,limit1–200(default100); known kinds opened,
+escalated,downgraded,resolved,acknowledged,configuration_superseded. Independent of instance
+filters. History/lifecycle inbox local-only; no external notifications or browser permissions.
+POST /admin/alerts/{id}/acknowledge exact empty object{}, idempotent active acknowledgment;
+missing404,resolved409. Ack does not resolve; critical escalation resets acknowledgment.
+
+Duration requires consecutive valid observations; duplicate/older samples ignored, missing/
+stale/epoch/large gap breaks pending time, never resolves active state. Hysteresis holds
+current level until threshold clearance and configured duration. One active alert per
+rule/source/entity/origin persisted; all revisions,ack/history survive monitoring restart.
+No original schema/instrumentation/control source touched. Exact tests:phase-06 handover.

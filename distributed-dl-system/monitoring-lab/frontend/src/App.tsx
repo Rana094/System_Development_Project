@@ -13,6 +13,8 @@ import { SchedulerPage } from './analytics/SchedulerPage';
 import { ExperimentsPage } from './research/ExperimentsPage';
 import { ReportsPage } from './research/ReportsPage';
 import { LiveWorkspace } from './live/LiveWorkspace';
+import { RecoveryPage } from './operations/RecoveryPage';
+import { AlertsPage } from './operations/AlertsPage';
 
 export function App() {
   const [collapsed, setCollapsed] = useState(false);
@@ -24,6 +26,7 @@ export function App() {
   const current = pages.find(page => page.path === location.pathname) || (location.pathname.startsWith('/nodes/') ? pages[1] : location.pathname.startsWith('/cache/datasets/') ? pages[6] : location.pathname.startsWith('/jobs/') ? pages[2] : undefined);
   const dashboards = capabilities != null && capabilities.mode !== 'live' && capabilities.features.demo_dashboards === true;
 
+  const operationsView=capabilities && ((['/recovery','/power'].includes(location.pathname)&&capabilities.features.recovery_ui)||(location.pathname==='/alerts'&&capabilities.features.alert_ui));
   const liveView=capabilities?.features.live_monitoring && (location.pathname==='/live' || capabilities.mode==='live' && (['/','/nodes','/nfs'].includes(location.pathname)||location.pathname.startsWith('/nodes/')));
 
   useEffect(() => {
@@ -73,14 +76,14 @@ export function App() {
       <main id="main-content" tabIndex={-1}>
         {!capabilities && !error && <LoadingState />}
         {error && <ErrorState message={error} onRetry={() => setAttempt(attempt + 1)} />}
-        {capabilities && <div className="mode-notice"><span className="notice-icon" aria-hidden="true">i</span><div><strong>{capabilities.mode === 'demo' ? 'Demo workspace' : capabilities.mode==='hybrid'?'Hybrid configuration':'Live configuration'} · {liveView?'Read-only node/NFS sources':dashboards ? 'Synthetic cluster replay' : 'Foundation only'}</strong>
-          <span>{liveView?'Actual-source workspace; explicit monitoring authorization required. No failed source is replaced with demo data.':dashboards ? 'Dashboard replays are simulated. Imported experiment inputs are user-reported and unverified. No hardware is connected.' : 'Collectors are disabled. No cluster connections or metric data are active.'}</span></div><span className="notice-label">ISOLATED</span></div>}
-        {liveView ? <LiveWorkspace mode={capabilities!.mode}/> : dashboards ? <DemoSession><Routes>{pages.map(page => <Route key={page.path} path={page.path} element={page.path === '/' ? <Dashboard /> : page.path === '/nodes' ? <Dashboard nodeView /> : page.path === '/nfs' && capabilities.features.nfs_dashboard ? <NfsPage /> : page.path === '/cache' && capabilities.features.cache_explorer ? <CachePage /> : page.path === '/jobs' && capabilities.features.job_analytics ? <JobsPage /> : page.path === '/experiments' && capabilities.features.experiments ? <ExperimentsPage /> : page.path === '/reports' && capabilities.features.reports ? <ReportsPage /> : page.path === '/scheduler' && capabilities.features.scheduler_decisions ? <SchedulerPage /> : <PlaceholderPage page={page} />} />)}
+        {capabilities && <div className="mode-notice"><span className="notice-icon" aria-hidden="true">i</span><div><strong>{capabilities.mode === 'demo' ? 'Demo workspace' : capabilities.mode==='hybrid'?'Hybrid configuration':'Live configuration'} · {liveView?'Read-only node/NFS sources':operationsView?'Recovery and alerts · demo only':dashboards ? 'Synthetic cluster replay' : 'Foundation only'}</strong>
+          <span>{operationsView?'Recovery actions and alert evaluation are SIMULATED and available only in demo mode. All real power controls remain disabled.':liveView?'Actual-source workspace; explicit monitoring authorization required. No failed source is replaced with demo data.':dashboards ? 'Dashboard replays are simulated. Imported experiment inputs are user-reported and unverified. This view uses no actual worker measurements.' : capabilities.features.collectors ? 'Node/NFS polling is configured. This feature page has no implemented data view.' : 'No live sources are configured. This feature page has no implemented data view.'}</span></div><span className="notice-label">ISOLATED</span></div>}
+        {liveView ? <LiveWorkspace mode={capabilities!.mode}/> : dashboards ? <DemoSession><Routes>{pages.map(page => <Route key={page.path} path={page.path} element={['/recovery','/power'].includes(page.path) && capabilities.features.recovery_ui ? <RecoveryPage mode={capabilities.mode}/> : page.path==='/alerts' && capabilities.features.alert_ui ? <AlertsPage mode={capabilities.mode}/> : page.path === '/' ? <Dashboard /> : page.path === '/nodes' ? <Dashboard nodeView /> : page.path === '/nfs' && capabilities.features.nfs_dashboard ? <NfsPage /> : page.path === '/cache' && capabilities.features.cache_explorer ? <CachePage /> : page.path === '/jobs' && capabilities.features.job_analytics ? <JobsPage /> : page.path === '/experiments' && capabilities.features.experiments ? <ExperimentsPage /> : page.path === '/reports' && capabilities.features.reports ? <ReportsPage /> : page.path === '/scheduler' && capabilities.features.scheduler_decisions ? <SchedulerPage /> : <PlaceholderPage page={page} />} />)}
           {capabilities.features.job_analytics && <Route path="/jobs/:jobId" element={<JobsPage />} />}
           {capabilities.features.cache_explorer && <Route path="/cache/datasets/:dataset" element={<CachePage />} />}
           <Route path="/nodes/:worker" element={<Dashboard nodeView />} />
           <Route path="*" element={<section className="card not-found"><p className="eyebrow">404</p><h1>Page not found</h1><p>This route is not part of Monitoring Lab.</p><Link className="button" to="/">Back to overview</Link></section>} />
-        </Routes></DemoSession> : <Routes>{pages.map(page => <Route key={page.path} path={page.path} element={<PlaceholderPage page={page} />} />)}
+        </Routes></DemoSession> : <Routes>{pages.map(page => <Route key={page.path} path={page.path} element={['/recovery','/power'].includes(page.path) && capabilities?.features.recovery_ui ? <RecoveryPage mode={capabilities!.mode}/> : page.path==='/alerts' && capabilities?.features.alert_ui ? <AlertsPage mode={capabilities!.mode}/> : <PlaceholderPage page={page} />} />)}
           <Route path="*" element={<section className="card not-found"><p className="eyebrow">404</p><h1>Page not found</h1><p>This route is not part of Monitoring Lab.</p><Link className="button" to="/">Back to overview</Link></section>} />
         </Routes>}
         <footer className="page-footer"><span>DL Cluster <span aria-hidden="true">·</span> Monitoring Lab</span><span>Independent monitoring foundation</span></footer>

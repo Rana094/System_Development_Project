@@ -1,0 +1,2349 @@
+{
+  "recovery": {
+    "attempts": [],
+    "clock": {
+      "simulated_at": null,
+      "steps": 0
+    },
+    "controls": {
+      "actions": [
+        "simulate_power_on",
+        "simulate_power_off",
+        "simulate_recovery"
+      ],
+      "demo_only": true,
+      "external_command_transport": false,
+      "live_power_controls": false,
+      "simulated_actions_enabled": true
+    },
+    "counts": {
+      "attempts": 0,
+      "events": 0
+    },
+    "events": [],
+    "limits": {
+      "attempts": 50,
+      "events": 100
+    },
+    "migrations": [],
+    "nodes": [
+      {
+        "actual_esp32_connection_available": false,
+        "agent_health": "healthy",
+        "connectivity": "online",
+        "electrical_measurement_available": false,
+        "electrical_power_state": "unknown",
+        "esp32_observation_origin": "simulated",
+        "esp32_status": "connected",
+        "node_id": "pi01",
+        "note": "Connectivity, agent health, ESP32 connection and simulated power are separate signals. No electrical sensor was read.",
+        "observed_at": 0.0,
+        "origin": "simulated",
+        "simulated_power_state": "on",
+        "source_id": "demo-recovery-v1"
+      },
+      {
+        "actual_esp32_connection_available": false,
+        "agent_health": "unhealthy",
+        "connectivity": "online",
+        "electrical_measurement_available": false,
+        "electrical_power_state": "unknown",
+        "esp32_observation_origin": "unknown",
+        "esp32_status": null,
+        "node_id": "pi02",
+        "note": "Connectivity, agent health, ESP32 connection and simulated power are separate signals. No electrical sensor was read.",
+        "observed_at": 0.0,
+        "origin": "simulated",
+        "simulated_power_state": "unknown",
+        "source_id": "demo-recovery-v1"
+      },
+      {
+        "actual_esp32_connection_available": false,
+        "agent_health": "unreachable",
+        "connectivity": "offline",
+        "electrical_measurement_available": false,
+        "electrical_power_state": "unknown",
+        "esp32_observation_origin": "simulated",
+        "esp32_status": "disconnected",
+        "node_id": "pi03",
+        "note": "Connectivity, agent health, ESP32 connection and simulated power are separate signals. No electrical sensor was read.",
+        "observed_at": 0.0,
+        "origin": "simulated",
+        "simulated_power_state": "unknown",
+        "source_id": "demo-recovery-v1"
+      }
+    ],
+    "note": "Local recovery lab; actions do not modify job analytics, worker agents or other independent page replays.",
+    "origin": "simulated",
+    "schema_version": 1,
+    "source_id": "demo-recovery-v1"
+  },
+  "rules": {
+    "clock": {
+      "simulated_at": null,
+      "steps": 0
+    },
+    "entities": [
+      "pi01",
+      "pi02",
+      "pi03",
+      "pi03-inputs",
+      "collector-demo"
+    ],
+    "evaluation_mode": "explicit_simulation_clock",
+    "items": [
+      {
+        "critical": 95.0,
+        "duration_seconds": 20,
+        "enabled": true,
+        "hysteresis": 5.0,
+        "id": "cache",
+        "kind": "numeric",
+        "label": "Application cache occupancy",
+        "metric": "cache.occupancy",
+        "resolve_seconds": 20,
+        "revision": 1,
+        "unit": "percent",
+        "updated_at": 0.0,
+        "warning": 80.0
+      },
+      {
+        "critical": 1.0,
+        "duration_seconds": 10,
+        "enabled": true,
+        "hysteresis": 0.0,
+        "id": "collector_failure",
+        "kind": "boolean",
+        "label": "Collector failure",
+        "metric": "collector.failure",
+        "resolve_seconds": 20,
+        "revision": 1,
+        "unit": "boolean",
+        "updated_at": 0.0,
+        "warning": 1.0
+      },
+      {
+        "critical": 95.0,
+        "duration_seconds": 20,
+        "enabled": true,
+        "hysteresis": 5.0,
+        "id": "cpu",
+        "kind": "numeric",
+        "label": "CPU threshold",
+        "metric": "node.cpu.utilization",
+        "resolve_seconds": 20,
+        "revision": 1,
+        "unit": "percent",
+        "updated_at": 0.0,
+        "warning": 80.0
+      },
+      {
+        "critical": 95.0,
+        "duration_seconds": 20,
+        "enabled": true,
+        "hysteresis": 5.0,
+        "id": "disk",
+        "kind": "numeric",
+        "label": "Disk warning",
+        "metric": "node.disk.utilization",
+        "resolve_seconds": 20,
+        "revision": 1,
+        "unit": "percent",
+        "updated_at": 0.0,
+        "warning": 85.0
+      },
+      {
+        "critical": 1.0,
+        "duration_seconds": 10,
+        "enabled": true,
+        "hysteresis": 0.0,
+        "id": "nfs_unavailable",
+        "kind": "boolean",
+        "label": "NFS mount unavailable",
+        "metric": "nfs.mount.unavailable",
+        "resolve_seconds": 20,
+        "revision": 1,
+        "unit": "boolean",
+        "updated_at": 0.0,
+        "warning": 1.0
+      },
+      {
+        "critical": 95.0,
+        "duration_seconds": 20,
+        "enabled": true,
+        "hysteresis": 5.0,
+        "id": "ram",
+        "kind": "numeric",
+        "label": "RAM threshold",
+        "metric": "node.memory.utilization",
+        "resolve_seconds": 20,
+        "revision": 1,
+        "unit": "percent",
+        "updated_at": 0.0,
+        "warning": 80.0
+      },
+      {
+        "critical": 85.0,
+        "duration_seconds": 20,
+        "enabled": true,
+        "hysteresis": 3.0,
+        "id": "temperature",
+        "kind": "numeric",
+        "label": "Temperature threshold",
+        "metric": "node.temperature",
+        "resolve_seconds": 20,
+        "revision": 1,
+        "unit": "Celsius",
+        "updated_at": 0.0,
+        "warning": 75.0
+      },
+      {
+        "critical": 1.0,
+        "duration_seconds": 10,
+        "enabled": true,
+        "hysteresis": 0.0,
+        "id": "worker_offline",
+        "kind": "boolean",
+        "label": "Worker offline",
+        "metric": "node.offline",
+        "resolve_seconds": 20,
+        "revision": 1,
+        "unit": "boolean",
+        "updated_at": 0.0,
+        "warning": 1.0
+      }
+    ],
+    "live_sources_available": false,
+    "max_steps": 31,
+    "origin": "simulated",
+    "scenarios": {
+      "baseline": "Baseline resources \u00b7 retain node connectivity",
+      "cache_warning": "Application cache occupancy",
+      "collector_failure": "Collector failure",
+      "critical": "Resource critical thresholds",
+      "healthy": "Healthy simulated nodes",
+      "missing": "Missing observations",
+      "nfs_unavailable": "NFS mount unavailable",
+      "stale": "Stale observations",
+      "warning": "Resource warning thresholds",
+      "worker_offline": "Worker offline"
+    },
+    "schema_version": 1,
+    "step_seconds": 10
+  },
+  "emptyAlerts": {
+    "clock": {
+      "simulated_at": null,
+      "steps": 0
+    },
+    "counts": {
+      "active": 0,
+      "resolved": 0,
+      "unacknowledged": 0
+    },
+    "filtered_count": 0,
+    "items": [],
+    "notifications": "Monitoring-local alert lifecycle only; no external delivery.",
+    "origin": "simulated",
+    "pending": [],
+    "schema_version": 1
+  },
+  "emptyHistory": {
+    "clock": {
+      "simulated_at": null,
+      "steps": 0
+    },
+    "items": [],
+    "origin": "simulated",
+    "schema_version": 1
+  },
+  "warningAlerts": {
+    "clock": {
+      "simulated_at": 1795900030.0,
+      "steps": 3
+    },
+    "counts": {
+      "active": 11,
+      "resolved": 0,
+      "unacknowledged": 11
+    },
+    "filtered_count": 11,
+    "items": [
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi02",
+        "id": 11,
+        "label": "Application cache occupancy",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 85.0,
+        "latest_value": 85.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "cache",
+        "rule_revision": 1,
+        "sample_count": 1,
+        "severity": "warning",
+        "source_id": "demo-alert-cache-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi02",
+        "id": 10,
+        "label": "Disk warning",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 89.0,
+        "latest_value": 89.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "disk",
+        "rule_revision": 1,
+        "sample_count": 1,
+        "severity": "warning",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi02",
+        "id": 9,
+        "label": "Temperature threshold",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 78.0,
+        "latest_value": 78.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "temperature",
+        "rule_revision": 1,
+        "sample_count": 1,
+        "severity": "warning",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "Celsius"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi02",
+        "id": 8,
+        "label": "RAM threshold",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 86.0,
+        "latest_value": 86.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "ram",
+        "rule_revision": 1,
+        "sample_count": 1,
+        "severity": "warning",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi02",
+        "id": 7,
+        "label": "CPU threshold",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 85.0,
+        "latest_value": 85.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "cpu",
+        "rule_revision": 1,
+        "sample_count": 1,
+        "severity": "warning",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi01",
+        "id": 6,
+        "label": "Application cache occupancy",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 85.0,
+        "latest_value": 85.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "cache",
+        "rule_revision": 1,
+        "sample_count": 1,
+        "severity": "warning",
+        "source_id": "demo-alert-cache-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi01",
+        "id": 5,
+        "label": "Disk warning",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 89.0,
+        "latest_value": 89.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "disk",
+        "rule_revision": 1,
+        "sample_count": 1,
+        "severity": "warning",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi01",
+        "id": 4,
+        "label": "Temperature threshold",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 78.0,
+        "latest_value": 78.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "temperature",
+        "rule_revision": 1,
+        "sample_count": 1,
+        "severity": "warning",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "Celsius"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi01",
+        "id": 3,
+        "label": "RAM threshold",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 86.0,
+        "latest_value": 86.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "ram",
+        "rule_revision": 1,
+        "sample_count": 1,
+        "severity": "warning",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi01",
+        "id": 2,
+        "label": "CPU threshold",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 85.0,
+        "latest_value": 85.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "cpu",
+        "rule_revision": 1,
+        "sample_count": 1,
+        "severity": "warning",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi03",
+        "id": 1,
+        "label": "Worker offline",
+        "last_sample_at": 1795900030.0,
+        "last_seen_at": 1795900030.0,
+        "last_value": 1.0,
+        "latest_value": 1.0,
+        "opened_at": 1795900020.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "worker_offline",
+        "rule_revision": 1,
+        "sample_count": 2,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "boolean"
+      }
+    ],
+    "notifications": "Monitoring-local alert lifecycle only; no external delivery.",
+    "origin": "simulated",
+    "pending": [],
+    "schema_version": 1
+  },
+  "warningHistory": {
+    "clock": {
+      "simulated_at": 1795900030.0,
+      "steps": 3
+    },
+    "items": [
+      {
+        "actor": null,
+        "alert_id": 11,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi02",
+        "id": 11,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 10,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 89
+        },
+        "entity_id": "pi02",
+        "id": 10,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 9,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 78
+        },
+        "entity_id": "pi02",
+        "id": 9,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 8,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 86
+        },
+        "entity_id": "pi02",
+        "id": 8,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 7,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi02",
+        "id": 7,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 6,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi01",
+        "id": 6,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 5,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 89
+        },
+        "entity_id": "pi01",
+        "id": 5,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 4,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 78
+        },
+        "entity_id": "pi01",
+        "id": 4,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 3,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 86
+        },
+        "entity_id": "pi01",
+        "id": 3,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 2,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi01",
+        "id": 2,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 1,
+        "details": {
+          "duration_seconds": 10,
+          "severity": "critical",
+          "value": 1
+        },
+        "entity_id": "pi03",
+        "id": 1,
+        "kind": "opened",
+        "observed_at": 1795900020.0,
+        "origin": "simulated",
+        "rule_id": "worker_offline",
+        "source_id": "demo-alert-node-v1"
+      }
+    ],
+    "origin": "simulated",
+    "schema_version": 1
+  },
+  "criticalAlerts": {
+    "clock": {
+      "simulated_at": 1795900060.0,
+      "steps": 6
+    },
+    "counts": {
+      "active": 11,
+      "resolved": 0,
+      "unacknowledged": 11
+    },
+    "filtered_count": 11,
+    "items": [
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi02",
+        "id": 11,
+        "label": "Application cache occupancy",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 98.0,
+        "latest_value": 98.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "cache",
+        "rule_revision": 1,
+        "sample_count": 4,
+        "severity": "critical",
+        "source_id": "demo-alert-cache-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi02",
+        "id": 10,
+        "label": "Disk warning",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 98.0,
+        "latest_value": 98.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "disk",
+        "rule_revision": 1,
+        "sample_count": 4,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi02",
+        "id": 9,
+        "label": "Temperature threshold",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 90.0,
+        "latest_value": 90.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "temperature",
+        "rule_revision": 1,
+        "sample_count": 4,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "Celsius"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi02",
+        "id": 8,
+        "label": "RAM threshold",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 98.0,
+        "latest_value": 98.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "ram",
+        "rule_revision": 1,
+        "sample_count": 4,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi02",
+        "id": 7,
+        "label": "CPU threshold",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 98.0,
+        "latest_value": 98.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "cpu",
+        "rule_revision": 1,
+        "sample_count": 4,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi01",
+        "id": 6,
+        "label": "Application cache occupancy",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 98.0,
+        "latest_value": 98.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "cache",
+        "rule_revision": 1,
+        "sample_count": 4,
+        "severity": "critical",
+        "source_id": "demo-alert-cache-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi01",
+        "id": 5,
+        "label": "Disk warning",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 98.0,
+        "latest_value": 98.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "disk",
+        "rule_revision": 1,
+        "sample_count": 4,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi01",
+        "id": 4,
+        "label": "Temperature threshold",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 90.0,
+        "latest_value": 90.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "temperature",
+        "rule_revision": 1,
+        "sample_count": 4,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "Celsius"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi01",
+        "id": 3,
+        "label": "RAM threshold",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 98.0,
+        "latest_value": 98.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "ram",
+        "rule_revision": 1,
+        "sample_count": 4,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi01",
+        "id": 2,
+        "label": "CPU threshold",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 98.0,
+        "latest_value": 98.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "cpu",
+        "rule_revision": 1,
+        "sample_count": 4,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "valid",
+        "entity_id": "pi03",
+        "id": 1,
+        "label": "Worker offline",
+        "last_sample_at": 1795900060.0,
+        "last_seen_at": 1795900060.0,
+        "last_value": 1.0,
+        "latest_value": 1.0,
+        "opened_at": 1795900020.0,
+        "origin": "simulated",
+        "resolution_reason": null,
+        "resolved_at": null,
+        "rule_id": "worker_offline",
+        "rule_revision": 1,
+        "sample_count": 5,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "active",
+        "unit": "boolean"
+      }
+    ],
+    "notifications": "Monitoring-local alert lifecycle only; no external delivery.",
+    "origin": "simulated",
+    "pending": [],
+    "schema_version": 1
+  },
+  "criticalHistory": {
+    "clock": {
+      "simulated_at": 1795900060.0,
+      "steps": 6
+    },
+    "items": [
+      {
+        "actor": null,
+        "alert_id": 11,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi02",
+        "id": 21,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 10,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi02",
+        "id": 20,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 9,
+        "details": {
+          "severity": "critical",
+          "value": 90
+        },
+        "entity_id": "pi02",
+        "id": 19,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 8,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi02",
+        "id": 18,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 7,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi02",
+        "id": 17,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 6,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi01",
+        "id": 16,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 5,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi01",
+        "id": 15,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 4,
+        "details": {
+          "severity": "critical",
+          "value": 90
+        },
+        "entity_id": "pi01",
+        "id": 14,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 3,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi01",
+        "id": 13,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 2,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi01",
+        "id": 12,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 11,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi02",
+        "id": 11,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 10,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 89
+        },
+        "entity_id": "pi02",
+        "id": 10,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 9,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 78
+        },
+        "entity_id": "pi02",
+        "id": 9,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 8,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 86
+        },
+        "entity_id": "pi02",
+        "id": 8,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 7,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi02",
+        "id": 7,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 6,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi01",
+        "id": 6,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 5,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 89
+        },
+        "entity_id": "pi01",
+        "id": 5,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 4,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 78
+        },
+        "entity_id": "pi01",
+        "id": 4,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 3,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 86
+        },
+        "entity_id": "pi01",
+        "id": 3,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 2,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi01",
+        "id": 2,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 1,
+        "details": {
+          "duration_seconds": 10,
+          "severity": "critical",
+          "value": 1
+        },
+        "entity_id": "pi03",
+        "id": 1,
+        "kind": "opened",
+        "observed_at": 1795900020.0,
+        "origin": "simulated",
+        "rule_id": "worker_offline",
+        "source_id": "demo-alert-node-v1"
+      }
+    ],
+    "origin": "simulated",
+    "schema_version": 1
+  },
+  "healthyAlerts": {
+    "clock": {
+      "simulated_at": 1795900090.0,
+      "steps": 9
+    },
+    "counts": {
+      "active": 0,
+      "resolved": 11,
+      "unacknowledged": 0
+    },
+    "filtered_count": 11,
+    "items": [
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi02",
+        "id": 11,
+        "label": "Application cache occupancy",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 25.3,
+        "latest_value": 25.3,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "cache",
+        "rule_revision": 1,
+        "sample_count": 7,
+        "severity": "critical",
+        "source_id": "demo-alert-cache-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi02",
+        "id": 10,
+        "label": "Disk warning",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 45.0,
+        "latest_value": 45.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "disk",
+        "rule_revision": 1,
+        "sample_count": 7,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi02",
+        "id": 9,
+        "label": "Temperature threshold",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 48.0,
+        "latest_value": 48.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "temperature",
+        "rule_revision": 1,
+        "sample_count": 7,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "Celsius"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi02",
+        "id": 8,
+        "label": "RAM threshold",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 50.0,
+        "latest_value": 50.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "ram",
+        "rule_revision": 1,
+        "sample_count": 7,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi02",
+        "id": 7,
+        "label": "CPU threshold",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 35.0,
+        "latest_value": 35.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "cpu",
+        "rule_revision": 1,
+        "sample_count": 7,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi01",
+        "id": 6,
+        "label": "Application cache occupancy",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 25.3,
+        "latest_value": 25.3,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "cache",
+        "rule_revision": 1,
+        "sample_count": 7,
+        "severity": "critical",
+        "source_id": "demo-alert-cache-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi01",
+        "id": 5,
+        "label": "Disk warning",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 45.0,
+        "latest_value": 45.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "disk",
+        "rule_revision": 1,
+        "sample_count": 7,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi01",
+        "id": 4,
+        "label": "Temperature threshold",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 48.0,
+        "latest_value": 48.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "temperature",
+        "rule_revision": 1,
+        "sample_count": 7,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "Celsius"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi01",
+        "id": 3,
+        "label": "RAM threshold",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 50.0,
+        "latest_value": 50.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "ram",
+        "rule_revision": 1,
+        "sample_count": 7,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi01",
+        "id": 2,
+        "label": "CPU threshold",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 35.0,
+        "latest_value": 35.0,
+        "opened_at": 1795900030.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "cpu",
+        "rule_revision": 1,
+        "sample_count": 7,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "percent"
+      },
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "data_status": "historical",
+        "entity_id": "pi03",
+        "id": 1,
+        "label": "Worker offline",
+        "last_sample_at": 1795900090.0,
+        "last_seen_at": 1795900090.0,
+        "last_value": 0.0,
+        "latest_value": 0.0,
+        "opened_at": 1795900020.0,
+        "origin": "simulated",
+        "resolution_reason": "condition_cleared",
+        "resolved_at": 1795900090.0,
+        "rule_id": "worker_offline",
+        "rule_revision": 1,
+        "sample_count": 8,
+        "severity": "critical",
+        "source_id": "demo-alert-node-v1",
+        "started_at": 1795900010.0,
+        "status": "resolved",
+        "unit": "boolean"
+      }
+    ],
+    "notifications": "Monitoring-local alert lifecycle only; no external delivery.",
+    "origin": "simulated",
+    "pending": [],
+    "schema_version": 1
+  },
+  "healthyHistory": {
+    "clock": {
+      "simulated_at": 1795900090.0,
+      "steps": 9
+    },
+    "items": [
+      {
+        "actor": null,
+        "alert_id": 1,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 0
+        },
+        "entity_id": "pi03",
+        "id": 32,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "worker_offline",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 11,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 25.3
+        },
+        "entity_id": "pi02",
+        "id": 31,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 10,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 45
+        },
+        "entity_id": "pi02",
+        "id": 30,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 9,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 48
+        },
+        "entity_id": "pi02",
+        "id": 29,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 8,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 50
+        },
+        "entity_id": "pi02",
+        "id": 28,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 7,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 35
+        },
+        "entity_id": "pi02",
+        "id": 27,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 6,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 25.3
+        },
+        "entity_id": "pi01",
+        "id": 26,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 5,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 45
+        },
+        "entity_id": "pi01",
+        "id": 25,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 4,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 48
+        },
+        "entity_id": "pi01",
+        "id": 24,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 3,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 50
+        },
+        "entity_id": "pi01",
+        "id": 23,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 2,
+        "details": {
+          "reason": "condition_cleared",
+          "value": 35
+        },
+        "entity_id": "pi01",
+        "id": 22,
+        "kind": "resolved",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 11,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi02",
+        "id": 21,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 10,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi02",
+        "id": 20,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 9,
+        "details": {
+          "severity": "critical",
+          "value": 90
+        },
+        "entity_id": "pi02",
+        "id": 19,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 8,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi02",
+        "id": 18,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 7,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi02",
+        "id": 17,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 6,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi01",
+        "id": 16,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 5,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi01",
+        "id": 15,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 4,
+        "details": {
+          "severity": "critical",
+          "value": 90
+        },
+        "entity_id": "pi01",
+        "id": 14,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 3,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi01",
+        "id": 13,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 2,
+        "details": {
+          "severity": "critical",
+          "value": 98
+        },
+        "entity_id": "pi01",
+        "id": 12,
+        "kind": "escalated",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 11,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi02",
+        "id": 11,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 10,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 89
+        },
+        "entity_id": "pi02",
+        "id": 10,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 9,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 78
+        },
+        "entity_id": "pi02",
+        "id": 9,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 8,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 86
+        },
+        "entity_id": "pi02",
+        "id": 8,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 7,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi02",
+        "id": 7,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 6,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi01",
+        "id": 6,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cache",
+        "source_id": "demo-alert-cache-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 5,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 89
+        },
+        "entity_id": "pi01",
+        "id": 5,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "disk",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 4,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 78
+        },
+        "entity_id": "pi01",
+        "id": 4,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "temperature",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 3,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 86
+        },
+        "entity_id": "pi01",
+        "id": 3,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "ram",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 2,
+        "details": {
+          "duration_seconds": 20,
+          "severity": "warning",
+          "value": 85
+        },
+        "entity_id": "pi01",
+        "id": 2,
+        "kind": "opened",
+        "observed_at": 1795900030.0,
+        "origin": "simulated",
+        "rule_id": "cpu",
+        "source_id": "demo-alert-node-v1"
+      },
+      {
+        "actor": null,
+        "alert_id": 1,
+        "details": {
+          "duration_seconds": 10,
+          "severity": "critical",
+          "value": 1
+        },
+        "entity_id": "pi03",
+        "id": 1,
+        "kind": "opened",
+        "observed_at": 1795900020.0,
+        "origin": "simulated",
+        "rule_id": "worker_offline",
+        "source_id": "demo-alert-node-v1"
+      }
+    ],
+    "origin": "simulated",
+    "schema_version": 1
+  },
+  "actionResult": {
+    "action": "simulate_recovery",
+    "electrical_power_state": "unknown",
+    "external_command_sent": false,
+    "node_id": "pi03",
+    "origin": "simulated",
+    "request_id": "fixture-phase06-recovery",
+    "simulated_at": 1795900090.0,
+    "status": "simulated_success"
+  },
+  "recovered": {
+    "attempts": [
+      {
+        "action_id": "fixture-phase06-recovery",
+        "checkpoint_step": 80,
+        "from_worker": "pi03",
+        "id": 1,
+        "job_id": "demo-recovery-job",
+        "node_id": "pi03",
+        "origin": "simulated",
+        "simulated_at": 1795900090.0,
+        "source_id": "demo-recovery-v1",
+        "status": "simulated_success",
+        "to_worker": "pi01"
+      }
+    ],
+    "clock": {
+      "simulated_at": 1795900090.0,
+      "steps": 9
+    },
+    "controls": {
+      "actions": [
+        "simulate_power_on",
+        "simulate_power_off",
+        "simulate_recovery"
+      ],
+      "demo_only": true,
+      "external_command_transport": false,
+      "live_power_controls": false,
+      "simulated_actions_enabled": true
+    },
+    "counts": {
+      "attempts": 1,
+      "events": 7
+    },
+    "events": [
+      {
+        "action_id": "fixture-phase06-recovery",
+        "details": {
+          "checkpoint_step": 80,
+          "from_worker": "pi03",
+          "to_worker": "pi01"
+        },
+        "id": 7,
+        "job_id": "demo-recovery-job",
+        "kind": "job_migrated",
+        "message": "SIMULATED job migration recorded in monitoring only.",
+        "node_id": "pi03",
+        "origin": "simulated",
+        "simulated_at": 1795900090.0,
+        "source_id": "demo-recovery-v1"
+      },
+      {
+        "action_id": "fixture-phase06-recovery",
+        "details": {
+          "checkpoint_step": 80,
+          "from_worker": "pi03",
+          "to_worker": "pi01"
+        },
+        "id": 6,
+        "job_id": "demo-recovery-job",
+        "kind": "training_state_restored",
+        "message": "SIMULATED trainer acknowledged model/optimizer restoration.",
+        "node_id": "pi03",
+        "origin": "simulated",
+        "simulated_at": 1795900090.0,
+        "source_id": "demo-recovery-v1"
+      },
+      {
+        "action_id": "fixture-phase06-recovery",
+        "details": {
+          "checkpoint_step": 80,
+          "from_worker": "pi03",
+          "to_worker": "pi01"
+        },
+        "id": 5,
+        "job_id": "demo-recovery-job",
+        "kind": "checkpoint_copied",
+        "message": "SIMULATED copy completed; this does not confirm training-state restoration.",
+        "node_id": "pi03",
+        "origin": "simulated",
+        "simulated_at": 1795900090.0,
+        "source_id": "demo-recovery-v1"
+      },
+      {
+        "action_id": "fixture-phase06-recovery",
+        "details": {
+          "checkpoint_step": 80,
+          "from_worker": "pi03",
+          "to_worker": "pi01"
+        },
+        "id": 4,
+        "job_id": "demo-recovery-job",
+        "kind": "checkpoint_selected",
+        "message": "SIMULATED committed checkpoint metadata step80 selected.",
+        "node_id": "pi03",
+        "origin": "simulated",
+        "simulated_at": 1795900090.0,
+        "source_id": "demo-recovery-v1"
+      },
+      {
+        "action_id": "fixture-phase06-recovery",
+        "details": {
+          "action": "simulate_recovery"
+        },
+        "id": 3,
+        "job_id": null,
+        "kind": "simulated_action_requested",
+        "message": "SIMULATED action accepted locally. No command sent.",
+        "node_id": "pi03",
+        "origin": "simulated",
+        "simulated_at": 1795900090.0,
+        "source_id": "demo-recovery-v1"
+      },
+      {
+        "action_id": null,
+        "details": {
+          "connectivity": "online"
+        },
+        "id": 2,
+        "job_id": null,
+        "kind": "worker_reconnected",
+        "message": "SIMULATED agent connectivity changed; electrical power remains unmeasured.",
+        "node_id": "pi03",
+        "origin": "simulated",
+        "simulated_at": 1795900060.0,
+        "source_id": "demo-recovery-v1"
+      },
+      {
+        "action_id": null,
+        "details": {
+          "alert_id": 1
+        },
+        "id": 1,
+        "job_id": null,
+        "kind": "worker_offline_detected",
+        "message": "SIMULATED offline alert duration requirement met; electrical state remains unknown.",
+        "node_id": "pi03",
+        "origin": "simulated",
+        "simulated_at": 1795900020.0,
+        "source_id": "demo-recovery-v1"
+      }
+    ],
+    "limits": {
+      "attempts": 50,
+      "events": 100
+    },
+    "migrations": [
+      {
+        "action_id": "fixture-phase06-recovery",
+        "checkpoint_step": 80,
+        "from_worker": "pi03",
+        "job_id": "demo-recovery-job",
+        "origin": "simulated",
+        "simulated_at": 1795900090.0,
+        "to_worker": "pi01"
+      }
+    ],
+    "nodes": [
+      {
+        "actual_esp32_connection_available": false,
+        "agent_health": "healthy",
+        "connectivity": "online",
+        "electrical_measurement_available": false,
+        "electrical_power_state": "unknown",
+        "esp32_observation_origin": "simulated",
+        "esp32_status": "connected",
+        "node_id": "pi01",
+        "note": "Connectivity, agent health, ESP32 connection and simulated power are separate signals. No electrical sensor was read.",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "simulated_power_state": "on",
+        "source_id": "demo-recovery-v1"
+      },
+      {
+        "actual_esp32_connection_available": false,
+        "agent_health": "healthy",
+        "connectivity": "online",
+        "electrical_measurement_available": false,
+        "electrical_power_state": "unknown",
+        "esp32_observation_origin": "unknown",
+        "esp32_status": null,
+        "node_id": "pi02",
+        "note": "Connectivity, agent health, ESP32 connection and simulated power are separate signals. No electrical sensor was read.",
+        "observed_at": 1795900060.0,
+        "origin": "simulated",
+        "simulated_power_state": "unknown",
+        "source_id": "demo-recovery-v1"
+      },
+      {
+        "actual_esp32_connection_available": false,
+        "agent_health": "healthy",
+        "connectivity": "online",
+        "electrical_measurement_available": false,
+        "electrical_power_state": "unknown",
+        "esp32_observation_origin": "simulated",
+        "esp32_status": "disconnected",
+        "node_id": "pi03",
+        "note": "Connectivity, agent health, ESP32 connection and simulated power are separate signals. No electrical sensor was read.",
+        "observed_at": 1795900090.0,
+        "origin": "simulated",
+        "simulated_power_state": "unknown",
+        "source_id": "demo-recovery-v1"
+      }
+    ],
+    "note": "Local recovery lab; actions do not modify job analytics, worker agents or other independent page replays.",
+    "origin": "simulated",
+    "schema_version": 1,
+    "source_id": "demo-recovery-v1"
+  }
+}

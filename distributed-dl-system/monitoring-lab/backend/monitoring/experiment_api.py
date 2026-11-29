@@ -49,7 +49,7 @@ def baseline():
 def experiment_list():
     who=identity();checked_args({'origin','cohort','baseline'})
     try:
-        with transaction() as db:rows,cohorts=selected(db,who)
+        with transaction(readonly=True) as db:rows,cohorts=selected(db,who)
     except ValueError as error:bad(error)
     return success(dict(items=rows,cohorts=cohorts,comparison=model.compare(rows,baseline()),strategies=model.STRATEGIES,
                         metric_units={name:unit for name,(unit,_) in model.METRICS.items()},record_fields=model.FIELDS,
@@ -88,7 +88,7 @@ def experiment_export():
     kind=request.args.get('format','json')
     if kind not in ('json','csv'):raise ApiError(400,'BAD_REQUEST','Choose csv or json.')
     try:
-        with transaction() as db:rows,_=selected(db,who)
+        with transaction(readonly=True) as db:rows,_=selected(db,who)
     except ValueError as error:bad(error)
     canonical=[{key:row[key] for key in model.FIELDS} for row in rows]
     # Simulated fixture exports cannot be imported as submissions without explicit relabeling.
@@ -120,7 +120,7 @@ def report(kind):
     checked_args({'snapshot_at','origin','cohort','baseline','format'})
     at=demo.snapshot_at(request.args.get('snapshot_at'))
     try:
-        with transaction() as db:
+        with transaction(readonly=True) as db:
             rows,_=selected(db,who) if kind=='experiments' else ([],[])
             data=reports.generate(kind,who,db,at,rows,baseline())
     except ValueError as error:bad(error)

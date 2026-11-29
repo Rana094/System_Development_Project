@@ -59,7 +59,7 @@ def demo_required(function):
 
 def csrf_check():
     expected = session.get('csrf')
-    if not expected or not secrets.compare_digest(expected, request.headers.get('X-CSRF-Token', '')):
+    if not expected or not secrets.compare_digest(expected.encode(), request.headers.get('X-CSRF-Token', '').encode()):
         raise ApiError(403, 'CSRF_REQUIRED', 'Refresh the demo session before changing identity.')
 
 

@@ -17,11 +17,11 @@ def capabilities():
     live = settings.mode!='demo' and any(node.agent_url or node.sidecar_url for node in settings.live.nodes)
     return success({
         'mode': current_app.config['MONITORING_SETTINGS'].mode,
-        'phase': 8,
+        'phase': 10,
         'features': {'health': True, 'capabilities': True, 'page_shell': True,
                      'authentication': demo, 'demo_dashboards': demo, 'nfs_dashboard': demo, 'cache_explorer': demo, 'metrics': demo, 'history': demo,
                      'experiments': demo, 'reports': demo, 'job_analytics': demo, 'scheduler_decisions': demo,
                      'recovery_monitoring': True, 'demo_recovery_actions': settings.mode=='demo', 'alerts': settings.mode=='demo',
-                     'live_power_controls': False,
-                     'live_monitoring': True, 'collectors': live, 'live_sources': live, 'power_control': False},
+                     'alert_ui': True, 'recovery_ui': True, 'persistent_live_history': False, 'integration_enabled': False, 'live_power_controls': False,
+                     'application_adapters': True, 'application_sources_configured': settings.application.enabled, 'live_monitoring': True, 'collectors': live, 'live_sources': live, 'power_control': False},
     })

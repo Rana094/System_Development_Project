@@ -9,7 +9,7 @@ class DocumentationTests(unittest.TestCase):
     def test_required_memory_and_current_handoff_limit(self):
         for path in ['AGENTS.md', 'README.md', 'docs/PROJECT_CONTEXT.md', 'docs/ARCHITECTURE.md',
                      'docs/STATUS.md', 'docs/ROADMAP.md', 'docs/DECISIONS.md', 'docs/API_CONTRACT.md',
-                     'docs/METRICS_CATALOG.md', 'docs/HANDOFF.md', 'docs/handovers/phase-08.md']:
+                     'docs/METRICS_CATALOG.md', 'docs/HANDOFF.md', 'docs/INTEGRATION_GUIDE.md', 'docs/DEPLOYMENT.md', 'docs/TEST_RESULTS.md', 'docs/LIMITATIONS.md', 'docs/handovers/phase-06.md']:
             self.assertTrue((ROOT / path).is_file(), path)
         self.assertLessEqual(len((ROOT / 'docs/HANDOFF.md').read_text().splitlines()), 150)
 
@@ -25,7 +25,7 @@ class DocumentationTests(unittest.TestCase):
             json.loads(example)
 
     def test_current_handover_contains_required_fields_and_phase_scope(self):
-        text = (ROOT / 'docs/handovers/phase-08.md').read_text()
+        text = (ROOT / 'docs/handovers/phase-06.md').read_text()
         for heading in ['Phase objective', 'Completion status', 'Features implemented',
                         'Files created/modified', 'API changes', 'Database changes',
                         'Tested commands and outcomes', 'Known issues', 'Unverified assumptions',
@@ -34,10 +34,10 @@ class DocumentationTests(unittest.TestCase):
         roadmap = (ROOT / 'docs/ROADMAP.md').read_text()
         states = re.findall(r'^## Phase (\d+) .* — (\w+)$', roadmap, re.M)
         self.assertEqual(len(states), 11)
-        self.assertEqual(dict(states)['6'], 'IN_PROGRESS')
+        self.assertEqual(dict(states)['6'], 'COMPLETE_VERIFIED')
         allowed = {'NOT_STARTED', 'IN_PROGRESS', 'BLOCKED', 'COMPLETE_VERIFIED'}
         self.assertTrue(all(value in allowed for _, value in states))
-        self.assertTrue(all(value == 'NOT_STARTED' for phase, value in states if int(phase) >= 9))
+        self.assertIn(dict(states)['10'], ('IN_PROGRESS','COMPLETE_VERIFIED'))
 
 
 if __name__ == '__main__':

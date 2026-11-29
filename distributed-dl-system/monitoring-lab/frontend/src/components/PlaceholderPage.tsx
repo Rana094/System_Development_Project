@@ -9,7 +9,7 @@ export function PlaceholderPage({ page }: { page: Page }) {
       <span className="status-tag">Planned feature</span>
       <h2>Not implemented yet</h2>
       <p>This page is part of the standalone foundation. Its data and feature controls will be added in a later phase.</p>
-      <div className="empty-note"><span aria-hidden="true">○</span> No metrics or source connections are active.</div>
+      <div className="empty-note"><span aria-hidden="true">○</span> No metrics or feature controls are available on this page.</div>
     </section>
     <div className="foundation-grid">
       <section className="card information"><span className="mini-label">INDEPENDENT WORKSPACE</span><h3>One local application</h3><p>The interface and monitoring API run together. The original DL Cluster website remains separate.</p></section>

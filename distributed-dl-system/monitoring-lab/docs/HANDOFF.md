@@ -1,54 +1,63 @@
 # Monitoring Lab handoff
 
-Updated2026-11-21, Asia/Dhaka. Read ../AGENTS.md first.
+Updated2026-11-29, Asia/Dhaka. Read ../AGENTS.md first.
 
 ## Current phase
 
-Phase8 implementation COMPLETE_VERIFIED — Live Node and NFS Monitoring. STOP after8.
-Actual hardware checks separately PENDING under user's explicit fixture-completion allowance.
-Phases0–5/7 COMPLETE_VERIFIED; Phase6 IN_PROGRESS; Phases9–10 NOT_STARTED.
-Phase6 backend retained; recovery/alerts UI/full engine acceptance still incomplete.
+Phase6 resumed completion COMPLETE_VERIFIED, explicitly reassigned after Phase10. STOP.
+Phases0–10 complete for their scoped acceptance; no full-hardware/integration readiness claim.
+Only /checkpoints,/settings remain unrelated placeholders. Live/private verification pending.
+Current phase report:docs/handovers/phase-06.md. Earlier Phase10 gap statements historical.
 
-## Implemented architecture and files
+## Current architecture / important files
 
-Read backend/monitoring/live_config.py,live_transport.py,live_adapters.py,live_runtime.py,
-live_api.py; sidecar/linux_metrics.py,serve.py; frontend/src/live/; tests/test_live_monitoring.py.
-Flask/Waitress + React/TS/Vite, localhost8091 default. SQLitev3 unchanged, modes separated.
-Factory inert; __main__/start_monitoring.sh explicitly start/close live polling thread.
-GET APIs read cache only. Max3node tasks, fixed GET origins/paths, timeout/body/backoff bounds.
-Histories120points/source/entity/metric in process memory, no restart backfill/DB migration.
+Independent React/TS/Vite + Flask/Waitress + own mode-bound SQLitev3, localhost8091 default.
+14top-level routes including new /alerts. No original website or service integration.
 
-- config/live-nodes.example.json:documentation IP placeholders, no automatic activation.
-- config/live-agents.inspected-example.json:checkout node addresses, not deployment proof.
-- scripts/create_live_token.py:new0600token under var only, refuses overwrite/escape.
-- scripts/package_sidecar.sh:local bundle only, never SSH/copy/install on Pis.
-- sidecar/run_sidecar.sh and monitoring-sidecar.service.example:manual operator artifacts.
-- docs/LIVE_MONITORING.md:full per-Pi installation/config/modes/semantics/verification.
-- docs/API_CONTRACT.md Phase8 section authoritative; handovers/phase-08.md full manifest.
+- frontend/src/operations/RecoveryPage.tsx:shared /recovery,/power workspace. Separate
+  node/agent/demo ESP32/simulated power/electrical unknown,local action retry,worker filter,
+  failure/checkpoint/restore/attempt/migration timelines. Actual ESP32 NOT_INSTRUMENTED.
+- operations/AlertsPage.tsx and RuleEditor.tsx:8rules/scenario evaluator,explicit clock,
+  active/resolved/unacknowledged/filter/pending/ack/history/local notification UI.
+- operations/shared.tsx,types.ts,operations.css:typed simulated data guards,abortable reads/
+  mutations,mode/role safety,feedback/responsive style. Tests and backend-derived fixtures
+  in Operations.test.tsx/test-fixtures.json. No frontend generated metrics/randomness;
+  crypto UUID only request identity for idempotent simulated action retry.
+- backend/monitoring/operations_api.py,recovery_demo.py:additive server catalogs,limits/
+  counts/clock; existing admin/CSRF/demo-only writes and SQLitev3 persistence reused.
+- tests/test_operations.py:14new API/persistence/safety/catalog tests. Existing
+  test_hardening.py25engine/security cases retained. test_service verifies HTTP eval/ack/
+  restart; test_documentation checks resumed Phase6 completion and memory.
+- Capability phase remains10 (highest contract); recovery_ui/alert_ui=true. Actual power
+  and integration flags false. No new endpoint/schema/migration/dependency/collector.
 
-## Modes, auth and semantics
+## Safety and semantics
 
-Demo default ignores live config/secrets and makes no connections. Old simulated surfaces
-still work offline. Live actual workspace /,/nodes(/:id),/nfs,/live; demo data APIs503.
-Hybrid separates simulation routes and /live actual surface. No live failure ->demo fallback.
-Independent configured admin/student bearer grants; demo identity/cookies/original sessions
-never authorize actual API. Student fresh aggregate capacity only; details admin. UI token
-in memory, no URL/cookie/local/sessionStorage persistence, clear/reload drops it.
-Actual APIs /api/monitoring/v1/live/session,overview,nodes,nodes/<id>,nfs,collectors,history.
-Legacy job/cache/report/recovery adapters stay synthetic/disabled live; all power controls
-hard-disabled live/hybrid. Phase6 simulator intentionally demo-only, not completed here.
+Demo-admin only for global operations, CSRF writes. Student sees permission view, no data
+calls; role changes clear/abort. Live/hybrid /recovery,/power,/alerts show disabled controls
+without simulated reads; API read/alert mutations503, recovery action403 before auth/DB.
+No SSH/MQTT/reboot/relay/ESP32/real recovery transport. Simulated power never changes
+heartbeat/connectivity; all electrical state unknown. Simulation can change demo node
+connectivity/recovery evidence only. Fake local job independent of jobs/scheduler replay.
 
-Legacy /resources reads CPU0.2s and changes shared in-memory network baseline; opt-in
-read_resources. Drop current_job/allocation/lease/IP and omit ambiguous network rates.
-Rounded GiB resource bytes marked approximate. Sidecar adds per-core/swap/uptime/NIC/NFS.
-Sidecar reads bounded proc/sysfs and confirmed local root statvfs, never NFS payload paths.
-CPU guest excluded, idle+iowait idle; counter regressions/gaps/baseline missing null.
-Per-NIC separate, selected interface only for node rates, no aggregate across interfaces.
-NFS bytes4/5 server payload, completed RPC operations/transmissions/RTTms normalized,
-monotonic elapsed protected by boot/process/mount/namespace/root/device/age/RPC epoch.
-First/reset/missing/gap null, no NFS server host inferred, no NIC-as-NFS or bind alias sums.
-Mount presence metadata, io_health not_probed; removed not_observed, catalog unavailable
-!=empty. Configured sidecar primary even on failure; stale retained values explicitly labeled.
+Default3evaluation steps advances30simulated seconds, not wall time. Duration/hysteresis/
+dedup valid-sample/epoch/gap rules persist. Missing/stale never resolves active alerts.
+Rule revision409 requires refresh/current revision; config change not health recovery.
+Ack idempotent, not resolve; critical resets ack. Local inbox/history only, no external
+message or browser notification permission. Retry same recovery request ID is safe; an
+uncertain scenario evaluation may already advance clock, so refresh before reevaluating.
+
+## Earlier features retained
+
+Demo cluster/node/NFS/cache/jobs/scheduler/experiments/reports work independently/offline.
+Phase8 explicit node/NFS polling cached with120point volatile history,source backoff and
+no actual-to-demo fallback. Sidecar optional/not installed on Pis. NFS per-mount payload/
+RPC deltas, NIC !=NFS, mount metadata !=I/O health, no server Pi assumed.
+Phase9 owner-only local sealed snapshot API default closed; no real grants provided.
+No direct original SQLite/legacy import/pickle. Separate infrastructure tokens cannot
+read private application snapshots. Phase10 Host/CSRF/token/read-lock/due-thread/gzip/
+lazy chart-table/backup hardening retained; no integration,frame/SSO/proxy/prefix installed.
+Read INTEGRATION_GUIDE,DEPLOYMENT,TEST_RESULTS,LIMITATIONS for actual readiness/rollback.
 
 ## Verified commands (from monitoring-lab)
 
@@ -57,49 +66,47 @@ export PATH="/home/rana/.cache/codex-runtimes/codex-primary-runtime/dependencies
 export PNPM_BIN=/home/rana/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback/pnpm
 "$PNPM_BIN" --dir frontend build
 "$PNPM_BIN" --dir frontend test
+"$PNPM_BIN" --dir frontend exec vitest run src/operations/Operations.test.tsx
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -v
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -p test_live_monitoring.py -q
-./scripts/package_sidecar.sh
-PYTHONDONTWRITEBYTECODE=1 python3 var/sidecar-bundle/serve.py --help
-PYTHONDONTWRITEBYTECODE=1 python3 sidecar/serve.py --node-id local-validation-host --once
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -p test_operations.py -v
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s tests -p test_documentation.py -v
 ```
 
-Actual foreground preview verified using MONITORING_MODE=live,MONITORING_SOURCES=
-config/live-agents.inspected-example.json, private monitoring token env and an own
-var/phase-08/preview.sqlite3 with ./start_monitoring.sh. Stop this foreground with Ctrl+C;
-stop_monitoring.sh only owns its background launcher record. Preview stopped/tabclosed.
-Default ./start_demo.sh /stop_monitoring.sh regression retained. Never stop user's old server.
+Build first; lifecycle tests need loopback permission and no preexisting instance. Tests
+use var/tests only. Default start_demo.sh/stop_monitoring.sh and foreground modes tested.
+For demonstration:start_demo,choose Demo administrator,open /recovery or /power and /alerts.
+Do not stop another user's monitor. No owned server/tab left after verification.
 
-## Latest checks and actual hardware limits
+## Latest tests / evidence / failures
 
-Final170Python+113frontend PASS(283total), no skips/failures. Build/typecheck77modules PASS.
-New29backend/14frontend tests plus1route cover parser/transport/deltas/source failure/
-privacy/bounds/auth/modes/history/sidecar HTTP/token helper and real live+hybrid loopback startup.
-Browser desktop1280x900/mobile390x844 PASS with REAL pi01 resources,1of3 coverage,
-missing workers/NFS truthful, no overflow, no app console warnings/errors, menu/token clear.
-Viewport reset, own temporary tab closed, token cleared, owned foreground server stopped.
-Local bundle/packaged help PASS, no Pi transfer. Earlier failures recorded in STATUS.
-Docs/links/JSON/handoff audit PASS;482original hashes/status preserved,23new+24modified
-monitoring files, none removed. No commits/pushes.
+Baseline236Python+115frontend PASS. Final250Python+140frontend=390PASS, no skips/failures;
+83module build/typecheck PASS.14new Python,24new UI+1route. HTTP eval/ack/restart persistence
+and desktop/mobile/all6live/hybrid disabled routes PASS. Mode switch reboots student and
+withholds data. Desktop1265<=1265/mobile375<=375; final demo console clean.
+Fixture power didn't change connectivity/electrical state; recovery records distinct;
+15warning alerts/ack;CPU82revision2persisted across reload;offline detection timeline PASS.
 
-Actual evidence in ignored var/phase-08/:
-- hardware-check.json:pi01 health/resources identity PASS; pi02/pi03 Tailscale+LAN failed.
-- actual-agent-pi01.json:normalized actual metrics, no private jobs/leases/IP fields.
-- local-kernel-snapshot.json:local-validation-host16cores/RAM/uptime/NIC/root;
-  thermal missing/no NFS mounts. This is NOT Pi evidence.
-- live-desktop.png,live-workers-desktop.png,nfs-unavailable-desktop.png,live-mobile.png.
-- isolation-audit.json. Logs var/phase8-python.log,var/phase8-frontend.log.
+Initial nullable-capability build and test-only role option corrected; first UI run4wrong
+assertions fixed (duplicate text/filtered ID),actual rule conflict+reload verified. Final
+suites PASS. Exact commands/failures in phase06report/TEST_RESULTS. Evidence ignored under
+var/phase-06-completion/:baseline logs,python.log,frontend.log,build.log,operations logs,
+browser-results.json,recovery-desktop.png,alerts-desktop.png,alerts-mobile.png,
+hybrid-disabled.png,isolation-audit.json,changed-files.txt. Temp tabclosed/viewport reset;
+3own previews stopped. No actual hardware call or external notification.
 
-Pi02/Pi03 actual agent verification PENDING. ALL Pi sidecar/per-core/swap/uptime/NIC/
-NFS deployment+metric acceptance PENDING:sidecars deliberately not installed. Real NFS
-server identity/I/O health not verified. Fixture success never proves hardware success.
+## Constraints / known problems / exact next action
 
-## Integration constraints and exact next action
+Actual Pi sidecar/NFS/collector overhead and private source/auth/coherent capture remain
+pending. Historical pi01 verification is not current health. No live alert evaluator,
+real ESP32/electrical/power controls or external notifications. Own persistent records/
+logs unpruned; live histories volatile, backups exclude them. Two unrelated placeholders.
 
-Only monitoring-lab writable; original482 source files/dirty Git state preserved.
-No original imports/DB migrations/website/session/service changes, Pi deployment/SSH,
-agent restart/NFS config/payload probe, job/cache/scheduler operation, power/MQTT command.
-STOP after8. Operator may manually install optional sidecar in new locations and verify
-PENDING checks using LIVE_MONITORING instructions; no automatic deployment authorized.
-Phase9 NOT_STARTED; Phase6 remains incomplete. Suggested checkpoint:
-feat(monitoring): add read-only live node and NFS collectors.
+Original482hashes unchanged;9new+26modified monitor files vs session baseline, no removals.
+Preexisting Phase9/10 dirty work preserved. No original file/service/DB/auth/schema/website
+change,Pi install/SSH/restart,NFS config/probe,job/cache/scheduler action or integration.
+Implementation stopped after completed Phase6. User subsequently authorized a GitHub
+checkpoint on2026-11-29: commit the accumulated monitoring-only Phase9/10/6 work and push
+main to Rana094/System_Development_Project. No new implementation or integration assigned.
+Checkpoint title:feat(monitoring): complete standalone monitoring workflows.
+Git-only session:documentation tests3PASS; staged whitespace/isolation checks required
+before commit. Previous390tests/build results above retained; suites not repeated here.

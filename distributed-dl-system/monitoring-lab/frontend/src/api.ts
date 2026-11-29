@@ -4,7 +4,7 @@ export type Capabilities = {
   phase: number;
   features: { health: boolean; capabilities: boolean; page_shell: boolean;
     authentication: boolean; metrics: boolean; history: boolean; collectors: boolean;
-    live_sources: boolean; power_control: boolean; demo_dashboards?: boolean; nfs_dashboard?: boolean; cache_explorer?: boolean; job_analytics?: boolean; scheduler_decisions?: boolean; experiments?: boolean; reports?: boolean; live_monitoring?: boolean };
+    live_sources: boolean; power_control: boolean; demo_dashboards?: boolean; nfs_dashboard?: boolean; cache_explorer?: boolean; job_analytics?: boolean; scheduler_decisions?: boolean; experiments?: boolean; reports?: boolean; recovery_ui?: boolean; alert_ui?: boolean; application_adapters?: boolean; application_sources_configured?: boolean; live_monitoring?: boolean };
 };
 
 export async function getCapabilities(signal: AbortSignal): Promise<Capabilities> {
@@ -12,7 +12,7 @@ export async function getCapabilities(signal: AbortSignal): Promise<Capabilities
   if (!response.ok) throw new Error('The monitoring service could not be reached.');
   const payload = await response.json();
   if (payload.api_version !== '1' || !['demo', 'live', 'hybrid'].includes(payload.data?.mode)
-      || payload.mode !== payload.data.mode || ![1, 2, 3, 4, 5, 6, 7, 8].includes(payload.data.phase)
+      || payload.mode !== payload.data.mode || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10].includes(payload.data.phase)
       || typeof payload.data.features?.collectors !== 'boolean' || typeof payload.data.features?.live_sources !== 'boolean'
       || (payload.data.mode === 'demo' && (payload.data.features.collectors || payload.data.features.live_sources))) {
     throw new Error('The monitoring service returned an unsupported response.');

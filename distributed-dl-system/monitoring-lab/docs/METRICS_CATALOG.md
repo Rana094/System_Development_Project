@@ -1,6 +1,6 @@
 # Proposed metrics catalog
 
-Updated:2026-11-21 (Asia/Dhaka). **Phase8 supplies actual read-only node/NFS adapters. pi01 agent verified; Pi02/Pi03 and all Pi sidecar/NFS verification PENDING. Earlier availability tables are historical; Phase8 section is current.**
+Updated:2026-11-29 (Asia/Dhaka). **Phase8 supplies actual read-only node/NFS adapters. pi01 agent verified; Pi02/Pi03 and all Pi sidecar/NFS verification PENDING. Phase9 adds default-closed actual-record application snapshot adapters; real private verification NOT RUN. Earlier tables are historical; Phase8/9 sections are current.**
 Names/units/intervals below are proposed. Availability refers to inspected existing
 source capability, never proof of a current live measurement. Every row lists a
 source/method, scope and proposed observation interval. All metrics can have
@@ -465,3 +465,87 @@ Capture replay cannot renew heartbeat freshness. Histories memory-only120points/
 cleared on restart. Per-core/NIC subrows inherit source freshness. No cross-NIC/mount
 sums, source fallback, live cache/job/recovery inference, server-side NFS claim, NFS
 payload probe or electrical power metric. Shared-superblock mount aliases may overlap.
+
+## Phase9 application snapshot metrics — 2026-11-21
+
+All below are owner-scoped actual-record projections from explicitly published coherent
+snapshots; source-format fixtures PASS, authorized private production verification NOT RUN.
+Default disabled without actual owner authorization. Collection is an authorized GET of
+current publication, not a background collector; operator publication cadence is external.
+Default snapshot freshness30s (5–300 configurable); captured_at is never trainer time.
+This section supersedes earlier unsupported live application proposals, not Phase8 NFS.
+
+| Name / API field | Unit | Source | Collection method | Scope | Sampling interval | Available today |
+|---|---|---|---|---|---|---|
+| dataset id/version/files | metadata | storage_datasets/versions/manifests/entries/artifacts | Whitelisted in-memory SQLite from hash-bound sealed registry image | Exact owner + immutable dataset version | GET/new operator capture | Adapter fixture verified; real provision NOT RUN |
+| required_bytes / unique_files | bytes / files | Validated canonical digest/SQL/artifact binding | Unique SHA256+size, aliases deduplicated | Dataset unique content, not FS capacity | GET | Same; partial metadata null |
+| workers[].cached_bytes | bytes | Trusted cache_registry full session/entries | Whole-file VERIFIED digest+size only | Dataset/worker/application cache | GET; original15s heartbeat/session freshness | Same; offline/stale/unknown null |
+| workers[].coverage_percent / complete | percent / boolean | Required unique content + verified inventory | Derived verified bytes/positive total; complete requires every object including zero-byte presence | Dataset/worker advisory locality | GET | Same; not placement eligibility |
+| files[].cached_bytes / status | bytes / state | Whole-file manifest and inventory | Verified entire object or known uncached; invalid/stale unknown | Dataset/file/worker, aliases same content | GET | Supported; never claimed partial chunks |
+| chunk_coverage | bytes | No trusted source range/digest map | No extrapolation | Dataset/file/worker | None | NOT_INSTRUMENTED |
+| hit_counts / miss_counts / hit_ratio | count / percent | No application lookup event source | No inventory-to-hit conversion | Application cache only | None | NOT_INSTRUMENTED |
+| eviction_history | events | Registry membership events insufficient for object/cause history | No CACHE_REMOVED-to-eviction inference | Application cache | None | NOT_INSTRUMENTED |
+| job status/type/timestamps/retry metadata | state / UTC seconds / count | jobs with owner | Whitelisted exact-owner SQL projection | Owned job; recorded state only | GET | Adapter verified; real provision NOT RUN |
+| attempts / ranks | metadata | job_attempts/job_ranks | Owner-bound child read | Job/attempt/retry/rank/worker | GET | Supported nullable/optional tables; no fake ranks |
+| summaries[].final_loss | loss, workload defined | Supported examples' summary.json | Approved bounded owner/job JSON, known profile | Published final report/rank, attempt unknown | GET/new captured artifact | Optional; NOT_INSTRUMENTED when absent |
+| summaries[].final_mse | squared error | checkpoint_project summary.final_mse | Dedicated field, no rename to generic loss | Published final report | GET | Optional; fixture verified |
+| summaries[].accuracy_percent | percent | classification/DDP training_accuracy fraction | Valid fraction*100 | Published final report/rank, not arbitrary user metric | GET | Optional, absent null |
+| summaries[].training_steps | steps | Supported final training_steps | Valid integer only | Published final report, not samples | GET | Optional |
+| summaries[].loop_seconds / program_seconds | seconds | summary timing scope final_attempt | Copy recorded monotonic duration | Report/rank final loop/program, not all retries | GET | Optional |
+| summaries[].samples_per_second | samples/second | DDP samples_processed_per_rank + timing.training_loop_seconds | Derived samples/positive duration | Published rank final loop only; includes synchronization/delays | GET | Supported where both exist; no full-group reduction |
+| timing values | seconds | Existing schema1 results/system-timing.json | Approved snapshot of recorded report, not builder | Owned job; final DDP duration max rank, never sum | GET | Optional |
+| history epoch/loss/accuracy | epoch / loss / percent | Exact tiny_cnn_train Worker/Epoch/Loss/Acc log | Strict bounded per-file rank parser; monotonic epochs | Owned job/rank/published file; attempt unknown | GET, epoch order (no wall time) | Supported profile; missing/incompatible NOT_INSTRUMENTED |
+| history timestamps / global step / attempt | UTC seconds / steps / identity | Not present in supported log | Never inferred from capture/epoch | Per sample | None | NOT_INSTRUMENTED/null |
+| synchronization_seconds | seconds | No collective span timing | No boolean-to-time conversion | Job/rank/group undefined | None | NOT_INSTRUMENTED |
+| checkpoint journal phase/step/bytes/times | state / steps / bytes / UTC seconds | hybrid_checkpoint_publications | Exact owner/job safe scalar projection | Publication/attempt, not trainer restore | GET | Optional; absent table NOT_INSTRUMENTED |
+| recovery event headers | labels / UTC seconds | recovery_events | Owner-bound id/type/node/time; no arbitrary details_json | Job event, not physical fault/power | GET | Optional |
+| scheduler decisions/reasons | records/text | In-memory global diagnostic lacks durable owner/job/time binding | Never rerun selector or infer from allocations/queue reason | Historical owned job unavailable | None | NOT_INSTRUMENTED |
+| sources status/capture/age | state / UTC seconds / seconds | Hash-bound publication descriptors | Stable read/hash/schema + capture-age validation | Source/generation, not worker health | GET | Adapter verified; defaults closed |
+
+No cross-layer counts/byte totals: application cache is distinct from Linux FS-Cache and
+NFS storage. Locality reflects recorded fresh inventory proof, not real-time connectivity
+or measured transfer savings. Source stale lists withhold private rows; worker stale
+coverage null, not zero. No actual experiment/report fabricated from snapshot fixtures.
+Future instrumentation fields and auth/coherence gates: [LIVE_APPLICATION_DATA](LIVE_APPLICATION_DATA.md#unavailable-instrumentation-and-future-work-not-implemented-in-main-project).
+
+
+## Phase10 monitoring-overhead evidence — 2026-11-29
+
+These are actual **local monitoring-process** measurements, never simulated worker metrics
+or Pi results; no telemetry endpoint/collector was added for them. Full method/sample-size
+limitations and exact values in TEST_RESULTS and var/phase-10/performance/latest.json.
+
+| Name | Unit | Source/method | Scope | Interval | Availability |
+|---|---|---|---|---|---|
+| monitor.cpu.one_core_percent | percent | Owned process /proc stat tick delta / measured wall interval | Laptop monitor process, demo/live/hybrid fixture modes | Single3s warm idle window | Measured locally; not sustained SLO/Pi CPU |
+| monitor.rss_bytes | bytes | Owned process RSS pages * page size | Laptop monitor process | Before/after scripted sequential read load | Measured locally |
+| monitor.database_bytes | bytes | Fresh own schema3 file stat | One monitoring mode DB | Once/run |120KiB demo/hybrid,112KiB live fixture; not growth cap |
+| monitor.api.latency / payload | milliseconds / bytes | n8sequential local HTTP reads, wall clock/body length | Endpoint/mode, fixture-only sources | Per request/run | Local medians/max; no production guarantee |
+| monitor.history.gzip_bytes | bytes | One negotiated synthetic NFS24h response | HTTP wire body, not NFS traffic | Once/run |~85KB vs~1.91MB decoded; no real data savings claim |
+| local_sampler.duration | milliseconds | Local LinuxSampler calls n10 | Laptop only, not a Pi | Rapid validation calls |~2msmedian; Pi overhead NOT RUN |
+| chart.dom_nodes | DOM elements | Read-only browser DOM count | NFS24h6charts/1734points | Before/after table lazy render |9212→3968; no FPS claim |
+
+Live history remains120points/key memory-only; persistent experiments/alerts/simulator
+records indefinite/no automatic pruning. Source metric units/provenance/epoch semantics
+unchanged. File/page/RSS/loopback measurements do not establish Pi/NFS/server readiness.
+
+
+## Resumed Phase6 UI and alert evidence — 2026-11-29
+
+All current Phase6 sources are explicitly simulated monitoring-local records; no actual
+power sensor/ESP32 connection/alert collector added. UI never equates heartbeat/electrical
+power or joins this local scenario to other independent dashboard replays.
+
+| Name / field | Unit | Source/method | Scope | Interval | Available today |
+|---|---|---|---|---|---|
+| connectivity / agent_health | state | Persisted demo_nodes and deterministic scenarios | Demo worker | Explicit evaluation/action | Functional demo UI, actual use /live separately |
+| demo ESP32 status | state/null | Existing demo_nodes fixture | Demo worker | Persisted fixture | Simulated; actual NOT_INSTRUMENTED |
+| simulated_power_state | state | Allowlisted own-DB SIMULATED action | Demo card only | On action | Demo-admin only; real electrical state always unknown |
+| recovery events/attempts/migrations | events/steps/UTC seconds | Persisted local simulator | Fake demo job/worker | On action/offline evaluation | Functional timelines; copy !=restore |
+| CPU/RAM/temp/disk/cache threshold observations | percent/Celsius | Backend deterministic alert_demo | Worker/rule/source |10simulated seconds per explicit step | Demo only; no hardware sampled |
+| offline/NFS mount/collector failure | boolean | Backend deterministic scenarios | Worker/mount/collector | Same |8rules covered; unknown/stale not a healthy0 |
+| pending duration / clear duration | seconds | Consecutive valid simulation samples | Rule/source/entity/origin | Same | Hysteresis/dedup/epoch/gap rules persisted |
+| active/resolved/unacknowledged counts | count | Authorized SQLite alerts projection | Global demo-admin local scope | On read/mutation refresh | Local notifications, not external delivery |
+| ack / lifecycle history / rule revision | state/count/UTC seconds | CSRF/admin own-DB operations | Alert instance/rule | On mutation/read | Persistent; critical resets ack, config change not health recovery |
+
+No actual hardware readiness claim; no live evaluator or automatic retention added.

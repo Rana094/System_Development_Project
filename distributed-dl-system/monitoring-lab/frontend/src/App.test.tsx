@@ -48,6 +48,18 @@ describe('phase 1 routes', () => {
 });
 
 describe('shell behavior', () => {
+  it('accepts Phase10 capabilities without claiming live data on a placeholder', async () => {
+    const response=payload('live');response.data.phase=10;
+    response.data.features.collectors=true;response.data.features.live_sources=true;
+    mockFetch.mockResolvedValue({ok:true,json:async()=>response});open('/settings');
+    await screen.findByText('Live mode');expect(screen.getByText(/Node\/NFS polling is configured/)).toBeTruthy();
+    expect(screen.getByText('No metrics or feature controls are available on this page.')).toBeTruthy();
+  });
+  it('accepts Phase9 capabilities with application sources disabled', async () => {
+    const response=payload('live');response.data.phase=9;
+    mockFetch.mockResolvedValue({ok:true,json:async()=>response});open('/jobs');
+    await screen.findByText('Live mode');expect(screen.queryByRole('alert')).toBeNull();
+  });
   it('collapses and expands navigation accessibly', async () => {
     open(); await screen.findByText('Demo mode');
     await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
@@ -83,7 +95,7 @@ describe('shell behavior', () => {
     mockFetch.mockResolvedValue({ ok: true, json: async () => payload('live') }); open();
     await screen.findByText('Live mode');
     expect(screen.queryByText('Demo mode')).toBeNull();
-    expect(screen.getByText(/Collectors are disabled/)).toBeTruthy();
+    expect(screen.getByText(/No live sources are configured/)).toBeTruthy();
   });
   it('rejects unsupported API responses', async () => {
     mockFetch.mockResolvedValue({ ok: true, json: async () => ({ ...payload(), api_version: '2' }) }); open();
